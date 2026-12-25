@@ -1,6 +1,7 @@
 {
   "scripts": {
     "build:play": "./scripts/sync-play.sh",
+    "deploy:play": "./scripts/deploy-play.sh",
     "build:brawler": "npm --prefix scripts/skand-brawler run build",
     "dev:brawler": "npm --prefix scripts/skand-brawler run dev"
   },

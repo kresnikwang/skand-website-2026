@@ -37,7 +37,10 @@ git add scripts/vgworld play
 git commit -m "vgworld: ..."
 git push origin main
 
-# 4. deploy (also re-runs sync-play.sh and smoke-tests the live site)
+# 4. deploy only the game (play/ + homepage; keeps a backup, deletes nothing)
+npm run deploy:play
+
+# or the whole site; removes server files missing here (also re-runs sync-play.sh and smoke-tests the live site)
 ./scripts/deploy.sh
 ```
 

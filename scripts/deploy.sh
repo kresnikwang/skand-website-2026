@@ -46,6 +46,7 @@ rsync -az --delete --delay-updates \
   --exclude='scripts/skand-brawler/' \
   --exclude='scripts/vgworld/' \
   --exclude='scripts/deploy.sh' \
+  --exclude='scripts/deploy-play.sh' \
   --exclude='scripts/sync-play.sh' \
   --exclude='README.md' \
   --exclude='download-fonts.py' \
