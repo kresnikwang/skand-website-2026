@@ -71,7 +71,8 @@ const PROJECTS = [
     "summary": {
       "en": "End-to-end creative for the China debut of Jordan's global 1-on-1 finals: the tournament's visual world, teaser film, social rollout and on-site graphics.",
       "zh": "为 Jordan 全球 1 对 1 单挑赛总决赛首次落地中国打造全案创意：赛事视觉世界、预告影片、社交传播与现场空间物料。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "The One — Design, Motion & Photography",
@@ -92,7 +93,8 @@ const PROJECTS = [
     "summary": {
       "en": "A new visual identity and content suite for the 2026 Next Stop Dong Dan tournament and products, shot with an international production crew.",
       "zh": "为 2026 年 Jordan「下站东单」赛事与产品打造全新视觉识别与内容物料，携手国际制作团队完成拍摄。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "The Fearless Ones — Double 11 Campaign",
@@ -145,7 +147,8 @@ const PROJECTS = [
     "summary": {
       "en": "360° campaign support for the 2026 China debut of Wilson's WSP collection: hero key visuals, visual guidelines, digital posters and banners, bespoke PR seeding kits, co-branded posters, stickers and KOL seeding.",
       "zh": "为 Wilson WSP 系列 2026 年中国首发提供 360° 战役支持：主视觉与视觉规范、线上线下全套海报物料、定制 PR 种草礼盒、联名合作与 KOL 种草。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "CNY Brand Voice Film",
@@ -166,7 +169,8 @@ const PROJECTS = [
     "summary": {
       "en": "Full campaign assets for Converse's Chinese New Year campaigns: concepts, messaging, main films, key visuals, lookbooks and styling motion content.",
       "zh": "Converse 新春战役全套物料：概念、文案、主片、主视觉、型录与造型动态内容。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Next Stop Dong Dan Film",
@@ -251,7 +255,8 @@ const PROJECTS = [
     "summary": {
       "en": "Four Hong Kong musicians, followed through neon streets, night markets and milk tea shops, for the Air Max 95.",
       "zh": "为 Air Max 95 跟拍四位香港音乐人，穿行于霓虹街头、夜市与茶餐厅。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "CNY — Year of the Horse",
@@ -304,7 +309,8 @@ const PROJECTS = [
     "summary": {
       "en": "Concept-to-production creative assets for Salomon's key trail running shoe, Genesis, with the Greater China team.",
       "zh": "携手 Salomon 大中华区团队，为主力越野跑鞋 Genesis 提供从概念到制作的创意物料。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Snowboard CNY Campaign",
@@ -326,7 +332,8 @@ const PROJECTS = [
     "summary": {
       "en": "Creative concept, visual direction, key visuals, stills and a brand video for Peak Performance's FW25 Color Shell launch.",
       "zh": "为 Peak Performance FW25 Color Shell 系列上市提供创意概念与视觉方向，并制作主视觉、平面与品牌影片。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Yoga Zenvy Collection",
@@ -356,7 +363,8 @@ const PROJECTS = [
     "summary": {
       "en": "A kids campaign built on the belief that Jordan kids can achieve anything they set their minds to, once they have the drip.",
       "zh": "Jordan 儿童系列战役：Jordan 小孩相信只要用心就无所不能，但首先得有型。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Remix Series",
@@ -440,7 +448,8 @@ const PROJECTS = [
     "summary": {
       "en": "Product shoots, campaign films and key visuals for Le Creuset's Pets Collection, in the brand's saturated colour.",
       "zh": "为 Le Creuset 宠物系列上市执导产品拍摄、战役影片与主视觉，延续品牌标志性的饱和色彩。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Portraits of Runners — 跑了再说",
@@ -473,7 +482,8 @@ const PROJECTS = [
     "summary": {
       "en": "Rapid-turnaround brand voice content for Eliud Kipchoge’s 2024 China Tour, pre-engineered with story arcs and production templates around “Winning Isn’t Comfortable.”",
       "zh": "围绕「胜者爱找虐」为 2024 基普乔格破速中国行打造实时品牌社交内容，通过前置叙事设计与标准化制作体系实现高质量极速产出。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Kids Run — 难点才带劲",
@@ -516,7 +526,8 @@ const PROJECTS = [
     "summary": {
       "en": "Three short brand films built on “Betterment Is an Infinite Journey” for the Kobe 9 Halo launch, starring Cui Yongxi, high-school standout Zhao Ling and hooper Guo Yang.",
       "zh": "围绕 Kobe 9 Halo 发售提出「精进永无止境」策略视角，携手崔永熙、耐高球员赵令和草根球手郭洋创作三支曼巴精神短片。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "CHBL Social Video — 一生只有一次耐高",
@@ -538,7 +549,8 @@ const PROJECTS = [
     "summary": {
       "en": "CTA teaser and Finals preheat social films for the 2025–26 CHBL season under “None Like Us,” rallying high-school basketball culture nationwide.",
       "zh": "围绕「没谁比得了我们」为 2025–2026 赛季耐高联赛打造揭幕号召短片与全国总决赛预热影片，点燃校园篮球社交声量。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "2025 RISE — 打出名堂",
@@ -549,7 +561,8 @@ const PROJECTS = [
     "summary": {
       "en": "Athlete-centered social documentary storytelling for the 2025 Nike Basketball RISE return, following young ballers through trials, call-outs and breakthroughs.",
       "zh": "聚焦 2025 Nike Basketball「打出名堂 RISE」年轻球员的成长轨迹，以「决议时刻」「听我叫板」「这里有名堂」系列叙事深化情感共鸣。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "All Star Music Videos",
@@ -581,7 +594,8 @@ const PROJECTS = [
     "summary": {
       "en": "A three-phase gamified campaign on Nike Tmall Kids for parents and kids to play together: 283.7K visitors and ¥13.9M GMV.",
       "zh": "Nike 天猫儿童店三阶段互动游戏战役，让家长与孩子一起玩：28.37 万访客，GMV 1390 万元。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Tmall Store Digital Retainer",
@@ -614,7 +628,8 @@ const PROJECTS = [
     "summary": {
       "en": "\"Member Land\", a clay-crafted digital world for Nike Member Days across the Nike App and WeChat mini program, lifting app traffic by over 52%.",
       "zh": "为 Nike 会员日打造黏土风数字世界「Member Land」，贯通 Nike App 与微信小程序，App 流量提升超 52%。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Olympics \"Road to Paris\" Air Hub",
@@ -625,7 +640,8 @@ const PROJECTS = [
     "summary": {
       "en": "A digital hub with AR shoe try-on for Nike's Air for Athletes collection, launched for the Paris 2024 Olympics and Paralympics.",
       "zh": "为巴黎 2024 奥运会与残奥会期间发布的 Nike Air for Athletes 系列开发带 AR 试鞋的数字互动工具。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Monitor II ANC Launch",
@@ -645,7 +661,8 @@ const PROJECTS = [
     "summary": {
       "en": "An interactive vinyl-turntable H5 for the Jordan Music Festival store, with a 90-second average stay.",
       "zh": "为 Jordan 音乐节店铺打造黑胶唱机互动 H5，平均停留 90 秒。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Family Tour Mini Program",
@@ -721,7 +738,8 @@ const PROJECTS = [
     "summary": {
       "en": "Contributing to the signature basketball court design and creating release design for Jordan's SU25 Luka 4 campaign, online and offline.",
       "zh": "参与 Jordan SU25 Luka 4 战役的签名球场设计，并完成线上线下的发布设计。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Retail Design",
@@ -732,7 +750,8 @@ const PROJECTS = [
     "summary": {
       "en": "Store design elements and LED packages for Jordan World of Flight stores and retail sites across China, adapted to each campaign.",
       "zh": "为中国各地的 Jordan World of Flight 门店与零售点位，按不同战役设计店铺元素与 LED 物料。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Release Design",
@@ -743,7 +762,8 @@ const PROJECTS = [
     "summary": {
       "en": "Concept work for O2O and digital engagement, plus release design, for Nike's HO25 Swoosh Puffer campaign.",
       "zh": "参与 Nike HO25 Swoosh Puffer 战役的 O2O 与数字互动概念，并完成线上线下的发布设计。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Brand Design",
@@ -765,7 +785,8 @@ const PROJECTS = [
     "summary": {
       "en": "Brand design release for Estée Lauder across multiple platforms, starting Fall 2025.",
       "zh": "自 2025 年秋季起，为雅诗兰黛提供多平台的品牌设计发布服务。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Double 11 KV Design",
@@ -839,7 +860,8 @@ const PROJECTS = [
     "summary": {
       "en": "A Converse reality show bringing 12 up-and-coming artists to a music camp mentored by Khalil Fong, with label 明堂唱片 and Bilibili creators.",
       "zh": "携手明堂唱片与 B 站创作者打造 Converse 音乐真人秀「爱小声」，12 组新声代音乐人参加由方大同担任导师的音乐营。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Basketball Community Building & Offline Experience",
@@ -861,7 +883,8 @@ const PROJECTS = [
     "summary": {
       "en": "Nike trainers take NTC courses to the streets and challenge passers-by, turned into short-form video content.",
       "zh": "携手 Nike 教练把 NTC 课程带上街头，向路人发起挑战，并产出短视频内容。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Snowboard Day",
@@ -872,7 +895,8 @@ const PROJECTS = [
     "summary": {
       "en": "Key visuals, story films and social posts for Snowboard Day, Salomon's offline event connecting top athletes with the snowboarding community.",
       "zh": "为 Salomon「神级玩家」Snowboard Day 创作主视觉、主题影片与社交内容，这是品牌连接顶尖滑手与单板社群的线下活动。"
-    }
+    },
+    "hero": true
   },
   {
     "name": "Editorial",
@@ -899,6 +923,7 @@ const PROJECTS = [
 const IMAGE_MANIFEST = {
   "brand-imc-01": {
     "webp": "images/portfolio/brand-imc-01-preview.webp",
+    "wall": "images/portfolio/brand-imc-01-wall.webp",
     "full": "images/portfolio/brand-imc-01.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAMCBAb/xAAeEAACAgMAAwEAAAAAAAAAAAABAgARAxIhMUFhsf/EABUBAQEAAAAAAAAAAAAAAAAAAAEC/8QAFhEBAQEAAAAAAAAAAAAAAAAAAAEx/9oADAMBAAIRAxEAPwDJ39EYuroqZH1QtZIFkRZ6RLOFFdNWFgd/YKlKdsaahg5JUGx4MJImwt957hEXX//Z",
     "width": 1920,
@@ -913,6 +938,7 @@ const IMAGE_MANIFEST = {
   },
   "brand-imc-03": {
     "webp": "images/portfolio/brand-imc-03-preview.webp",
+    "wall": "images/portfolio/brand-imc-03-wall.webp",
     "full": "images/portfolio/brand-imc-03.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMEBQb/xAAiEAEAAQMEAQUAAAAAAAAAAAABAgADEQQSEyGBBTJBUWH/xAAWAQEBAQAAAAAAAAAAAAAAAAACAAH/xAAXEQADAQAAAAAAAAAAAAAAAAAAAREC/9oADAMBAAIRAxEAPwDkzhkAb9311iq46PksykRd0TOKa2LZ6bp7pHE5XAU+Sr7CylG2+xxk808oGnWYNyy5MRTrs/aKbqpJfkDgFA80VQ2n/9k=",
     "width": 1920,
@@ -948,6 +974,7 @@ const IMAGE_MANIFEST = {
   },
   "brand-imc-08": {
     "webp": "images/portfolio/brand-imc-08-preview.webp?v=20261112",
+    "wall": "images/portfolio/brand-imc-08-wall.webp?v=20261112",
     "full": "images/portfolio/brand-imc-08.webp?v=20261112",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAFwABAAMAAAAAAAAAAAAAAAAAAAMEBf/EACQQAAICAQMCBwAAAAAAAAAAAAECAxEABBIhEzEFIkFRgZGx/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAED/8QAFxEBAQEBAAAAAAAAAAAAAAAAABEBEv/aAAwDAQACEQMRAD8Ax59AUji3BW6lUFaj+Yk8IeLqPdolA0Se/FdsAlSrAkHviTV6hyY2mco5G5b4Ne/1kuteVSXTJHIV81enOMndFO1iOSLJ+cYpMf/Z",
     "width": 1920,
@@ -962,6 +989,7 @@ const IMAGE_MANIFEST = {
   },
   "brand-imc-10": {
     "webp": "images/portfolio/brand-imc-10-preview.webp",
+    "wall": "images/portfolio/brand-imc-10-wall.webp",
     "full": "images/portfolio/brand-imc-10.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAQFAgP/xAAjEAEBAAIBAQkBAAAAAAAAAAABAgADESEEEhMiMUFCYXHB/8QAFgEBAQEAAAAAAAAAAAAAAAAAAwQF/8QAGxEBAAICAwAAAAAAAAAAAAAAAQACAxESMUH/2gAMAwEAAhEDEQA/AI+yDbQarIAOe8f3Na9PifItXgevXKJp132hKiUGvb6zg0wEz5SpFA4F4wraCX4TJe2h8iu/XWmyChOBGfTh/cMdnVDErPXDC5TQKAae5//Z",
     "width": 1920,
@@ -1018,6 +1046,7 @@ const IMAGE_MANIFEST = {
   },
   "product-05": {
     "webp": "images/portfolio/product-05-preview.webp",
+    "wall": "images/portfolio/product-05-wall.webp",
     "full": "images/portfolio/product-05.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAQCAwX/xAAiEAEAAgIBAwUBAAAAAAAAAAABAgMAESEEEmETIzEygZH/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/8QAGBEBAQEBAQAAAAAAAAAAAAAAAQAhEUH/2gAMAwEAAhEDEQA/AMeyuimcY1BJkndJdsePgyEYzslI2aDuBh/MWrsmXVo8iI49ZdZd6zZNksd78mGd9nUdJXqvbtIkD6jz5/MMp6rm93hiBkK7f//Z",
     "width": 1920,
@@ -1053,6 +1082,7 @@ const IMAGE_MANIFEST = {
   },
   "product-10": {
     "webp": "images/portfolio/product-10-preview.webp",
+    "wall": "images/portfolio/product-10-wall.webp",
     "full": "images/portfolio/product-10.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGQAAAQUAAAAAAAAAAAAAAAAAAAECBAUG/8QAJBAAAgEDAgYDAAAAAAAAAAAAAQIDAAQRBSETIjFBYYESMjP/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAGBEAAgMAAAAAAAAAAAAAAAAAACECERL/2gAMAwEAAhEDEQA/AEstSmS04K30LS/VSXBwPFOc3UVzEtw4kTg8yh8tJtvj3WYJPxU98YzUrS5Hl1GCOR2ZA2ACegxQcWNSVFk+q6zHNItrGwhDcqtECVHYH1RQ0Km5uN3/AEPR2HYeaKe7Bg//2Q==",
     "width": 1920,
@@ -1067,6 +1097,7 @@ const IMAGE_MANIFEST = {
   },
   "product-12": {
     "webp": "images/portfolio/product-12-preview.webp",
+    "wall": "images/portfolio/product-12-wall.webp",
     "full": "images/portfolio/product-12.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAMCBAX/xAAjEAABBAECBwEAAAAAAAAAAAABAAIDEQQFQRITISIxUWGx/8QAFgEBAQEAAAAAAAAAAAAAAAAAAwAC/8QAGhEBAAMAAwAAAAAAAAAAAAAAAQACERMhUf/aAAwDAQACEQMRAD8AysfW8s2LijoWDy7/AFNw9YlmdNJkCIcLRXbQsn4rAkcGto7ekoyOe5wcQ4eaIBClzubLK4ybdLGQxsglkaCOgG26EY5JiBJKEG29j8Yz/9k=",
     "width": 1920,
@@ -1088,6 +1119,7 @@ const IMAGE_MANIFEST = {
   },
   "product-15": {
     "webp": "images/portfolio/product-15-preview.webp",
+    "wall": "images/portfolio/product-15-wall.webp",
     "full": "images/portfolio/product-15.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQFAv/EACEQAAICAgIBBQAAAAAAAAAAAAECAxEABCExEhNhcaGx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAL/xAAbEQACAgMBAAAAAAAAAAAAAAAAAQIDERIhMf/aAAwDAQACEQMRAD8A02tHC8TMqKPLg9HKYlg9AsHpwDRFnmvvFJFWWACRQw75HRrGYdeJlUFbHdWcSsbXRGtLwnDY24xQ2Xb3dgD+YY+dDVjJCQIB8YZOyKwz/9k=",
     "width": 1920,
@@ -1144,6 +1176,7 @@ const IMAGE_MANIFEST = {
   },
   "product-23": {
     "webp": "images/portfolio/product-23-preview.webp",
+    "wall": "images/portfolio/product-23-wall.webp",
     "full": "images/portfolio/product-23.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMFAv/EACEQAAICAgIBBQAAAAAAAAAAAAECAAMRIRJBBAUUYZGx/8QAFwEAAwEAAAAAAAAAAAAAAAAAAQIDBP/EABoRAAICAwAAAAAAAAAAAAAAAAABAhEDEyH/2gAMAwEAAhEDEQA/AGW+m3paqhECBByy+N976lHx6va0rWSAoPLBYfolCypCQvHTHJ+Yu2pCgQqOI6k1GmatzycZlHRl0T9mEK9qSezCOGkf/9k=",
     "width": 1920,
@@ -1165,6 +1198,7 @@ const IMAGE_MANIFEST = {
   },
   "social-03": {
     "webp": "images/portfolio/social-03-preview.webp",
+    "wall": "images/portfolio/social-03-wall.webp",
     "full": "images/portfolio/social-03.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQFAv/EACAQAAICAwABBQAAAAAAAAAAAAECAxEABCExBRIygaH/xAAWAQEBAQAAAAAAAAAAAAAAAAABAgP/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/2gAMAwEAAhEDEQA/AES+qmsI0MgU9Mgon98ZcXciiYIqMWIo1Rsc7mtKCJI5USNAr/IAcPMW3QE9RhVAFB9gIAqxRzPMkVViB1kjDWLPnxzDFdNQI2A4A1AfQwxD/9k=",
     "width": 1920,
@@ -1193,6 +1227,7 @@ const IMAGE_MANIFEST = {
   },
   "social-07": {
     "webp": "images/portfolio/social-07-preview.webp",
+    "wall": "images/portfolio/social-07-wall.webp",
     "full": "images/portfolio/social-07.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMFAgT/xAAhEAACAQQCAgMAAAAAAAAAAAABAgMABBEhMUESIiNRkf/EABYBAQEBAAAAAAAAAAAAAAAAAAABAv/EABcRAQEBAQAAAAAAAAAAAAAAAAIAARH/2gAMAwEAAhEDEQA/AMpawvMtuZfn8chO8Vz3lq8DOggdygHA+81JtppHnMzOxlVhhs7FUFvLlj7TyHXbVrWqYckm2DE4Rta4xRTHnlLbkb9opiU4b//Z",
     "width": 1920,
@@ -1207,6 +1242,7 @@ const IMAGE_MANIFEST = {
   },
   "social-09": {
     "webp": "images/portfolio/social-09-preview.webp",
+    "wall": "images/portfolio/social-09-wall.webp",
     "full": "images/portfolio/social-09.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABQACBv/EACIQAAICAgIABwAAAAAAAAAAAAECAAMEERIhBRQxMkFRcf/EABUBAQEAAAAAAAAAAAAAAAAAAAAC/8QAFhEBAQEAAAAAAAAAAAAAAAAAABEB/9oADAMBAAIRAxEAPwAHFpWxQzXrxVQzD0O/oRPxfy91GOtd3FhUFJJ60Pic9SSTomI5R51VFuyqAD8iLyQdks1joWcMQgHQ1qUzZ75Qh//Z",
     "width": 1920,
@@ -1214,6 +1250,7 @@ const IMAGE_MANIFEST = {
   },
   "social-10": {
     "webp": "images/portfolio/social-10-preview.webp",
+    "wall": "images/portfolio/social-10-wall.webp",
     "full": "images/portfolio/social-10.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAQCAwb/xAAiEAACAQQCAwADAAAAAAAAAAABAwIABBESBSEiMUFRceH/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQP/xAAXEQEBAQEAAAAAAAAAAAAAAAAAAQMR/9oADAMBAAIRAxEAPwDMKS90olSjLC9jqR6H2nOJsp3N2ndaxAEk7EYJ/VJsay2bIoZJZ7HifY/FWcc6a25jLBJznHdFifNWDLTkmwis6S8o6jrB/uaKane3JIy6R6+0UaTPr//Z",
     "width": 1920,
@@ -1235,6 +1272,7 @@ const IMAGE_MANIFEST = {
   },
   "digital-02": {
     "webp": "images/portfolio/digital-02-preview.webp",
+    "wall": "images/portfolio/digital-02-wall.webp",
     "full": "images/portfolio/digital-02.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAEEAgP/xAAhEAABBAEDBQAAAAAAAAAAAAABAAIDESEEElETMUFhof/EABUBAQEAAAAAAAAAAAAAAAAAAAEF/8QAHBEAAwABBQAAAAAAAAAAAAAAAAECAxEhMVGB/9oADAMBAAIRAxEAPwB10ozJuAbZ+J6bWRSGmSAkLEuZnNOW12XENbGxxYA0+seVImZpb8lpqvC8yyWaIA4JtCjvZhuBwEIc9BONNas//9k=",
     "width": 1920,
@@ -1256,6 +1294,7 @@ const IMAGE_MANIFEST = {
   },
   "digital-05": {
     "webp": "images/portfolio/digital-05-preview.webp",
+    "wall": "images/portfolio/digital-05-wall.webp",
     "full": "images/portfolio/digital-05.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAAAAQDBf/EACEQAAICAgEEAwAAAAAAAAAAAAEDAAIEETEFE0FhEiHR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAgEE/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAEhAhL/2gAMAwEAAhEDEQA/AO2M3H7d3VaTQeQOYOUly9Vdo2P0T6kCKgq440B6E0XStRb4gCZnpwatJsnpyshxY/NT3ODun6YlawDQbA8xLRd6UP/Z",
     "width": 1920,
@@ -1263,6 +1302,7 @@ const IMAGE_MANIFEST = {
   },
   "digital-06": {
     "webp": "images/portfolio/digital-06-preview.webp",
+    "wall": "images/portfolio/digital-06-wall.webp",
     "full": "images/portfolio/digital-06.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAQFAQL/xAAoEAABAwMCAwkAAAAAAAAAAAABAgMEABEhMVEFEhMUI0FCcYGRobH/xAAWAQEBAQAAAAAAAAAAAAAAAAAFAgP/xAAZEQEAAwEBAAAAAAAAAAAAAAABAAIDESH/2gAMAwEAAhEDEQA/AGEvxb5kJB0t9VM4m7EEhtfaXEpW3buzgi5z80wzDjnJbF9dTvf9qbxhwwpDTcdKEo6WikBXidwaNyrV087Etm9B7NZcbDYCXIRSMDnSb+9FcxnllhN+XAHkG3pRWy8ZVclBn//Z",
     "width": 1920,
@@ -1277,6 +1317,7 @@ const IMAGE_MANIFEST = {
   },
   "digital-08": {
     "webp": "images/portfolio/digital-08-preview.webp",
+    "wall": "images/portfolio/digital-08-wall.webp",
     "full": "images/portfolio/digital-08.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAQBBQb/xAAjEAACAgEEAAcAAAAAAAAAAAABAgMRAAQSIUETIjEyUWGx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQD/xAAVEQEBAAAAAAAAAAAAAAAAAAAAEf/aAAwDAQACEQMRAD8Ay4e1Lg0QaqxjaSK2jkASJjuoOw84v45rFZ41XVsqil3emWHhxjQzkRpYY0SoscjvA0jMro9Hdf2Qe6wyZvcOB3+nDFP/2Q==",
     "width": 1920,
@@ -1326,6 +1367,7 @@ const IMAGE_MANIFEST = {
   },
   "design-01": {
     "webp": "images/portfolio/design-01-preview.webp",
+    "wall": "images/portfolio/design-01-wall.webp",
     "full": "images/portfolio/design-01.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAMBBAb/xAAiEAACAQQBBAMAAAAAAAAAAAABAgMABBEhEhMUIjFBUbH/xAAWAQEBAQAAAAAAAAAAAAAAAAABAAP/xAAYEQEBAAMAAAAAAAAAAAAAAAAAARESMf/aAAwDAQACEQMRAD8AzsdtKY1YRtwwCCRimRWzK4d1DjHrNMNxMllGFkYDA+ar91MxAaQkEbB3SpBLbdVuaKVH0N0VE80hceRGh61+UUNJrjj/2Q==",
     "width": 1920,
@@ -1333,6 +1375,7 @@ const IMAGE_MANIFEST = {
   },
   "design-02": {
     "webp": "images/portfolio/design-02-preview.webp",
+    "wall": "images/portfolio/design-02-wall.webp",
     "full": "images/portfolio/design-02.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAIDBAX/xAAgEAACAQUAAgMAAAAAAAAAAAABAgMABBESIRNhBSJR/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQD/xAAXEQEBAQEAAAAAAAAAAAAAAAAAAREh/9oADAMBAAIRAxEAPwDgtCCoFrJ5deka9Ue6RraRZkWcFF/RjgqiOyxDXmqcwKvYny2VwX6VUkeqZVhpfmbm3bSB42TGcmMGisk7nyY5gAAfUUUdOR//2Q==",
     "width": 1920,
@@ -1340,6 +1383,7 @@ const IMAGE_MANIFEST = {
   },
   "design-03": {
     "webp": "images/portfolio/design-03-preview.webp",
+    "wall": "images/portfolio/design-03-wall.webp",
     "full": "images/portfolio/design-03.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAQBAgUG/8QAIhAAAgIBAwQDAAAAAAAAAAAAAQIAAxEhIjEEEhNBUWGR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAgME/8QAGxEBAAICAwAAAAAAAAAAAAAAAQACESEDBBL/2gAMAwEAAhEDEQA/AOdWvaFCFsZ0xIK9N4tyO1uufQX445j9CgMHA3d3P5KVItgsZlBP0MeofWprOu2sBMm3BbRcaQjFiKrkBQBCIsYkbcTl3P/Z",
     "width": 1920,
@@ -1354,6 +1398,7 @@ const IMAGE_MANIFEST = {
   },
   "design-05": {
     "webp": "images/portfolio/design-05-preview.webp",
+    "wall": "images/portfolio/design-05-wall.webp",
     "full": "images/portfolio/design-05.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQFA//EACIQAAIBAwQCAwAAAAAAAAAAAAECAwAEEQUSITETQRQjgf/EABYBAQEBAAAAAAAAAAAAAAAAAAMBAv/EABcRAAMBAAAAAAAAAAAAAAAAAAABEQL/2gAMAwEAAhEDEQA/AKuqO6WoNqwWVpUXIAPZ5pe0vZG0vc0p82GBIUcEMRmqV5GrwKGGRvU1J+PEtlKAgHDc++z7o67BMwatbhp4yS7syttJOO/yistGUC1fs/Yezn0KK0XTVP/Z",
     "width": 1920,
@@ -1403,6 +1448,7 @@ const IMAGE_MANIFEST = {
   },
   "consumer-02": {
     "webp": "images/portfolio/consumer-02-preview.webp",
+    "wall": "images/portfolio/consumer-02-wall.webp",
     "full": "images/portfolio/consumer-02.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEBf/EABsQAAIDAQEBAAAAAAAAAAAAAAECAAMSESEF/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGBEBAAMBAAAAAAAAAAAAAAAAAAECESH/2gAMAwEAAhEDEQA/AMFXoRTrraYcy3oEQ40itoHIPgiCSUBJ7wSz5daW2WLYoZeDyWCvZT3XHQAwQoA6E5CWXUVb7gQg3kv/2Q==",
     "width": 1920,
@@ -1417,6 +1463,7 @@ const IMAGE_MANIFEST = {
   },
   "consumer-04": {
     "webp": "images/portfolio/consumer-04-preview.webp",
+    "wall": "images/portfolio/consumer-04-wall.webp",
     "full": "images/portfolio/consumer-04.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQAE/8QAHhAAAgEFAQEBAAAAAAAAAAAAAQIAAwQREiEiMWH/xAAWAQEBAQAAAAAAAAAAAAAAAAAEAgP/xAAcEQACAgIDAAAAAAAAAAAAAAAAAQIRExQhIjH/2gAMAwEAAhEDEQA/AEXrttTqBaRdfufoH5MVVVrI+rB9j3AwAZivVDpbOR7DH0OHhidoxq2ql+ngzDXJL0hdlQI9tVDkak45yUZVFUEKMZJMo7emuKMcaP/Z",
     "width": 1920,
@@ -1424,6 +1471,7 @@ const IMAGE_MANIFEST = {
   },
   "consumer-05": {
     "webp": "images/portfolio/consumer-05-preview.webp",
+    "wall": "images/portfolio/consumer-05-wall.webp",
     "full": "images/portfolio/consumer-05.webp",
     "blur": "data:image/jpeg;base64,/9j/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAALABQDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAUGBP/EACIQAAIBAwQCAwAAAAAAAAAAAAECAwAEEgUREyEUUTFBYf/EABUBAQEAAAAAAAAAAAAAAAAAAAEC/8QAGREAAgMBAAAAAAAAAAAAAAAAAAECERIT/9oADAMBAAIRAxEAPwCgaSKPLOUAE97yVOXbXb6jOkGZHI2IVfn1TWC2huN2mjV2PZJH5W6cDyOLYcbQjIe+6pOiJLQjTSdSZd2KqT9FxRTy0UNG2QB2YjvuinbDmj//2Q==",
     "width": 1920,

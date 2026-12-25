@@ -35,11 +35,16 @@ async function build() {
     assert(p.published === undefined || typeof p.published === 'boolean', 'Invalid publication flag: ' + p.id);
     if (p.published === false) {
       // Keep the source/catalog for a future restore, but remove public assets.
-      for (const suffix of ['.webp', '-preview.webp']) {
+      for (const suffix of ['.webp', '-preview.webp', '-wall.webp']) {
         fs.rmSync(path.join(outputDir, p.id + suffix), { force: true });
       }
     }
   });
+  // The hall opens on a Brand IMC centrepiece, which index.html preloads.
+  const opening = /OPENING = (\[[^\]]*\])/.exec(fs.readFileSync(path.join(root, 'index.html'), 'utf8'));
+  assert(opening, 'index.html: the OPENING list for the preload is missing');
+  assert.deepEqual(JSON.parse(opening[1]), publishedCatalog.filter(p => p.cat === 'brand-imc' && p.hero).map(p => p.id),
+    'index.html: OPENING must list the Brand IMC works marked "hero", in catalog order');
   const projects = [], manifest = {}, report = [];
   let next = 0;
   async function processImage(index) {
@@ -54,6 +59,14 @@ async function build() {
       await sharp(input).keepIccProfile().resize({ width: 1000, withoutEnlargement: true })
         .webp({ quality: 92, effort: 6, smartSubsample: true }).toFile(previewPath);
     }
+    // Works marked `hero: true` in the catalog take turns, one a day, as their
+    // category's centrepiece. It hangs at more than twice the size of the others,
+    // so each of them gets a sharper wall image.
+    const wallPath = path.join(outputDir, p.id + '-wall.webp');
+    if (p.hero && (!reuseImages || !fs.existsSync(wallPath))) {
+      await sharp(input).keepIccProfile().resize({ width: 1600, withoutEnlargement: true })
+        .webp({ quality: 86, effort: 5, smartSubsample: true }).toFile(wallPath);
+    }
     // Compare decoded pixels in the same sRGB space, not compressed bytes.
     const before = await sharp(input).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     const after = await sharp(fullPath).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -65,9 +78,10 @@ async function build() {
     // year / scope / summary are optional catalog fields shown in the work
     // viewer's side panel. scope and summary may be a string or { en, zh }.
     const extra = Object.fromEntries(['year', 'scope', 'summary'].filter(k => p[k]).map(k => [k, p[k]]));
-    projects[index] = { name: p.name, brand: p.brand, cat: p.cat, img: full, ...extra };
+    projects[index] = { name: p.name, brand: p.brand, cat: p.cat, img: full, ...extra, ...(p.hero && { hero: true }) };
     manifest[p.id] = {
       webp: 'images/portfolio/' + p.id + '-preview.webp' + ver,
+      ...(p.hero && { wall: 'images/portfolio/' + p.id + '-wall.webp' + ver }),
       full: full + ver, blur: 'data:image/jpeg;base64,' + blur.toString('base64'),
       width: meta.width, height: meta.height
     };

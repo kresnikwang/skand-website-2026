@@ -23,18 +23,19 @@
   const railTicks = document.getElementById('galleryRailTicks');
   const hintEl    = document.getElementById('galleryHint');
   const catsEl    = document.getElementById('galleryCats');
-  const railCat   = document.getElementById('galleryRailCat');
+  const nowEl     = document.getElementById('galleryNow');
+  const copyEl    = gallery.querySelector('.gallery-copy');
 
   const LQIP = m => (m && m.blur) || '';
   const basename = img => img.split('?')[0].split('/').pop().replace(/\.[^.]+$/, '');
   const pad2 = n => String(n).padStart(2, '0');
 
   /* ---------- layout ----------
-     Derived from the viewport rather than hard-coded: the wall has to leave
-     room for a visible floor beneath it, or the hall reads as a flat
-     billboard instead of a room. */
-  const ROWS = 3;
-  const L = { COL_W: 320, ART_W: 264, ROW_GAP: 148, ROW_TOP: 30, PAD_X: 760, END_W: 460, wallH: 504, hallW: 6200 };
+     Every measure is derived from the viewport in computeLayout(). The wall
+     leaves room for a deep floor beneath it, because the floor is where the
+     works are mirrored; without it the hall reads as a flat billboard. */
+  const L = { wallH: 594, floorY: 693, base: 50, top: 30, gap: 20, bay: 50, lead: 120, textW: 210, PAD_X: 640, END_W: 430, hallW: 20000 };
+  const PANEL = 640;     // width of one wall panel; the wall repeats at this pitch
 
   const total   = PROJECTS.length;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,23 +56,31 @@
   const catShort = (c) => ((FILTER_SHORT[c] || {})[lang]) || catName(c);
   const worksLabel = (n) => n + ' ' + T.gallery[n === 1 ? 'work1' : 'works'][lang];
 
-  /* Rotate six works daily, covering categories and favouring distinct brands.
-     The local calendar date seeds the shuffle, so reload, language changes,
-     resizing and returning from a work keep today's selection stable. */
-  function selectDailyWorks(projects, day) {
+  /* The gallery is rehung every day. The visitor's calendar date seeds every
+     shuffle, so reload, language changes, filters, resizing and returning from a
+     work all keep today's hang. The date itself is set in index.html's <head>,
+     which has to know it first to preload the opening work. */
+  const today = window.SKAND_DAY;   // { key: '2026-12-25', n: days since 1970 }
+  function shuffleFor(key, list) {
     let seed = 2166136261;
-    for (const char of 'SKAND-mobile-' + day) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
+    for (const char of key + today.key) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
     const random = () => {
       seed += 0x6D2B79F5;
       let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
       t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
-    const pool = projects.map((_, i) => i);
+    const pool = list.slice();
     for (let i = pool.length - 1; i > 0; i--) {
       const j = Math.floor(random() * (i + 1));
       [pool[i], pool[j]] = [pool[j], pool[i]];
     }
+    return pool;
+  }
+
+  /* Phones: six works a day, covering categories and favouring distinct brands. */
+  function selectDailyWorks(projects) {
+    const pool = shuffleFor('SKAND-mobile-', projects.map((_, i) => i));
     const selected = [], brands = new Set();
     const take = candidates => {
       const i = candidates.find(i => !brands.has(projects[i].brand)) ?? candidates[0];
@@ -85,10 +94,11 @@
     // Keep visual, keyboard and viewer navigation in the dataset's reading order.
     return selected.sort((a, b) => a - b);
   }
-  const selectionDate = new Date();
-  const selectionDay = selectionDate.getFullYear() + '-' + pad2(selectionDate.getMonth() + 1) + '-' + pad2(selectionDate.getDate());
-  const dailySelection = new Set(selectDailyWorks(PROJECTS, selectionDay));
-  const isHall = () => window.innerWidth >= 1024;
+  const dailySelection = new Set(selectDailyWorks(PROJECTS));
+  // The same query the stylesheet uses. innerWidth is not: on a phone it reports
+  // the width of whatever overflows, and the two layouts would disagree.
+  const hallQuery = window.matchMedia('(min-width: 1024px)');
+  const isHall = () => hallQuery.matches;
   const featuredArts = () => arts.filter(r => dailySelection.has(r.i));
   const archive = {
     el: document.getElementById('workIndex'),
@@ -105,202 +115,262 @@
 
   function computeLayout() {
     const pinH = gallery.querySelector('.gallery-pin').offsetHeight || window.innerHeight;
-    const pinW = window.innerWidth;
-    L.wallH   = Math.round(pinH * 0.65);
-    L.COL_W   = Math.round(Math.min(352, Math.max(248, pinW / 4.25)));
-    L.ART_W   = L.COL_W - 54;
-    L.ROW_GAP = Math.round((L.wallH * 0.90) / ROWS);
-    L.ROW_TOP = Math.round(L.wallH * 0.06);
-    // a 16:9 frame has to fit the row pitch or the three rows collide; on a
-    // short viewport the frame (not the bay) has to give
-    const fitW = Math.round((L.ROW_GAP - 14) * 16 / 9);
-    if (L.ART_W > fitW) { L.ART_W = fitW; L.COL_W = L.ART_W + 54; }
-    // enough clear wall before the first bay that the headline never sits on art
-    L.PAD_X   = Math.round(Math.min(780, Math.max(400, pinW * 0.53)));
-    // the back wall stops here so the end wall is not painted over
-    L.END_W   = Math.round(Math.min(460, Math.max(280, pinW * 0.32)));
+    const pinW = scene.clientWidth;
+    L.pinH = pinH;
+    L.pinW = pinW;
+    L.floorY = Math.round(pinH * 0.77);
+    // a tall, narrow window would otherwise get a wall its works cannot fill
+    L.wallH = Math.round(Math.min(pinH * 0.66, pinW * 0.62));
+    const H = L.wallH;
+    L.base  = Math.round(H * 0.085);   // clear wall under the lowest works
+    L.top   = Math.round(H * 0.05);
+    L.gap   = Math.round(H * 0.034);   // between works in one group
+    L.bay   = Math.round(H * 0.095);   // between groups
+    L.lead  = Math.round(H * 0.26);    // quiet wall before a new chapter
+    L.textW = Math.round(Math.min(250, Math.max(180, H * 0.36)));
+    // the opening wall text needs clear wall before the first centrepiece
+    L.PAD_X = Math.round(Math.max(430, pinW * 0.445));
+    L.END_W = Math.round(Math.min(520, Math.max(300, pinW * 0.3)));
   }
 
-  /* Each category starts on a fresh bay. A compact heading sits above its
-     first frame, including the first category and filtered views, without
-     reserving an empty column in the hall. */
+  /* ---------- the hang ----------
+     A group is a small composition of works that share one stretch of wall.
+     Each returns its width and one [x, y, width] box per work, in the order the
+     visitor meets them, and optionally `turn`: how far along the group each one
+     becomes the current work (evenly spread if absent). Works are always 16:9 and never cropped, so the height
+     follows from the width. */
+  const R = 9 / 16;
+  const HANGS = {
+    // one monumental work, low on the wall so the floor can mirror it
+    centrepiece() {
+      const w = Math.min(L.wallH * 0.70 / R, L.pinW * 0.54);
+      return { w, boxes: [[0, L.wallH - L.base - w * R, w]] };
+    },
+    // one large work over two small ones
+    salon() {
+      const avail = L.wallH - L.base - L.top, g = L.gap;
+      const w = Math.min((avail - g + g * R / 2) / (R * 1.5), L.pinW * 0.5);
+      const s = (w - g) / 2, y = L.wallH - L.base - (w * R + g + s * R);
+      return { w, boxes: [[0, y, w], [0, y + w * R + g, s], [s + g, y + w * R + g, s]], turn: [0, 0.5, 0.75] };
+    },
+    // the same, turned over
+    salonFlip() {
+      const { w, boxes } = HANGS.salon();
+      const g = L.gap, s = (w - g) / 2, y = boxes[0][1];
+      return { w, boxes: [[0, y, s], [s + g, y, s], [0, y + s * R + g, w]], turn: [0, 0.25, 0.5] };
+    },
+    stack(n) {
+      const avail = L.wallH - L.base - L.top, g = L.gap;
+      const w = Math.min((avail - g * (n - 1)) / n / R, L.pinW * 0.5);
+      const y = L.wallH - L.base - (n * w * R + (n - 1) * g);
+      return { w, boxes: Array.from({ length: n }, (_, k) => [0, y + k * (w * R + g), w]) };
+    }
+  };
+
+  /* Which groups follow a chapter's centrepiece. Threes alternate between a
+     salon group and a column so no two neighbours repeat; what does not divide
+     by three hangs in pairs, so a chapter never ends on a gap. */
+  function groupsFor(n) {
+    if (n === 1) return ['solo'];
+    const pairs = [0, 2, 1][n % 3];
+    const threes = Array.from({ length: (n - pairs * 2) / 3 }, (_, k) => ['salon', 'trio', 'salonFlip', 'trio'][k % 4]);
+    if (pairs) threes.splice(1, 0, 'pair');
+    if (pairs > 1) threes.push('pair');
+    return threes;
+  }
+  const hang = (kind) => kind === 'trio' ? HANGS.stack(3) : kind === 'pair' ? HANGS.stack(2)
+    : kind === 'solo' ? HANGS.stack(1) : HANGS[kind]();
+
+  /* Today's order for one chapter. The works marked `hero` take turns as the
+     centrepiece, one a day, so it is never the same two days running; the rest
+     are shuffled. index.html repeats the turn-taking for its preload. */
+  function todaysHang(cat) {
+    const works = arts.filter(r => PROJECTS[r.i].cat === cat);
+    const heroes = works.filter(r => PROJECTS[r.i].hero);
+    const lead = heroes.length ? heroes[today.n % heroes.length] : works[0];
+    return { works, lead, rest: shuffleFor('SKAND-hall-' + cat + '-', works.filter(r => r !== lead)) };
+  }
+
+  /* Decide what is on the wall and where. `visArts` ends up in walking order:
+     each chapter's centrepiece first, then the rest in today's order. */
   function planWall() {
+    groups = [];
+    chapters = [];
     if (!isHall()) {
       visArts = featuredArts();
-      chapters = [];
       arts.forEach(r => {
         r.on = visArts.includes(r);
         r.el.classList.toggle('is-off', !r.on);
       });
       return;
     }
-    const all = activeCat === 'all';
-    const groups = [];
-    if (all) {
-      CATS.forEach((c) => {
-        const m = arts.filter(r => PROJECTS[r.i].cat === c);
-        if (m.length) groups.push({ cat: c, arts: m });
-      });
-    } else {
-      groups.push({ cat: activeCat, arts: arts.filter(r => PROJECTS[r.i].cat === activeCat) });
-    }
-    chapters = groups;
+    const cats = activeCat === 'all' ? CATS : [activeCat];
     visArts = [];
     arts.forEach((r) => { r.on = false; });
 
-    let x = L.PAD_X, colNo = 0;
-    chapters.forEach((ch) => {
-      ch.bayX = x;
-      ch.signX = x + (L.COL_W - L.ART_W) / 2;
-      ch.cols = Math.ceil(ch.arts.length / ROWS);
-      ch.firstCol = colNo;
-      ch.arts.forEach((r, j) => {
-        r.on = true;
-        r.col = colNo + Math.floor(j / ROWS);
-        r.row = j % ROWS;
-        // A chapter's last column is often short. Hang what it has around the
-        // wall's middle instead of leaving empty hooks underneath it.
-        const inCol = Math.min(ROWS, ch.arts.length - Math.floor(j / ROWS) * ROWS);
-        r.rowPos = r.row + (ROWS - inCol) / 2;
-        r.x = x + Math.floor(j / ROWS) * L.COL_W;
-        visArts.push(r);
+    let x = L.PAD_X;
+    cats.forEach((cat) => {
+      const { works, lead, rest } = todaysHang(cat);
+      if (!works.length) return;
+      if (chapters.length) x += L.lead;
+      const ch = { cat, count: works.length, x, lead };
+
+      const place = (kind, recs) => {
+        const { w, boxes, turn } = hang(kind);
+        const group = { x, w, n: groups.length, centre: x + w / 2 };
+        groups.push(group);
+        recs.forEach((r, k) => {
+          const [bx, by, bw] = boxes[k];
+          Object.assign(r, { on: true, group, order: turn ? turn[k] : k / recs.length, x: x + bx, y: by, w: bw, h: bw * R, centre: x + bx + bw / 2 });
+          visArts.push(r);
+        });
+        x += w;
+      };
+
+      place('centrepiece', [lead]);
+      ch.textX = x + Math.round(L.bay * 0.9);
+      x = ch.textX + L.textW + L.bay;
+      let at = 0;
+      groupsFor(rest.length).forEach((kind) => {
+        if (!rest.length) return;
+        const n = kind === 'pair' ? 2 : kind === 'solo' ? 1 : 3;
+        place(kind, rest.slice(at, at + n));
+        at += n;
+        x += L.bay;
       });
-      colNo += ch.cols;
-      x += ch.cols * L.COL_W;
+      chapters.push(ch);
     });
-    L.hallW = x + L.PAD_X;
+    L.hallW = x + L.bay + L.END_W;
     arts.forEach((r) => r.el.classList.toggle('is-off', !r.on));
   }
 
-  /* pilasters, lamps and signs depend on the plan, so they are rebuilt with it */
+  /* chapter lettering and wall texts depend on the plan, so they are rebuilt
+     with it */
   let dyn = [];
   function applyLayout() {
     computeLayout();
     planWall();
-    if (!isHall()) {
-      dyn.forEach(el => el.remove());
-      dyn = [];
-      beams.length = 0;
-      arts.forEach(r => {
-        r.el.style.opacity = ''; r.btn.style.pointerEvents = ''; r.opacity = -1;
-        if (r.captionEl.parentElement !== r.btn) r.btn.appendChild(r.captionEl);
-      });
-      return;
-    }
-    arts.forEach(r => { if (r.captionEl.parentElement !== r.frame) r.frame.appendChild(r.captionEl); });
-    gallery.style.setProperty('--hall-w', L.hallW + 'px');
-    gallery.style.setProperty('--art-w', L.ART_W + 'px');
-    gallery.style.setProperty('--wall-h', L.wallH + 'px');
-    gallery.style.setProperty('--end-w', L.END_W + 'px');
-
-    const end = room.querySelector('.hall-endwall');
     dyn.forEach((el) => el.remove());
     dyn = [];
-    const add = (el) => { room.insertBefore(el, end); dyn.push(el); };
-    const div = (cls, left) => {
+    arts.forEach((r) => {
+      [r.el, r.glow, r.mirror, r.pool].forEach((el) => { el.style.cssText = el === r.glow || el === r.pool ? 'background-image:' + (r.light || 'none') : ''; });
+      // forget what the camera last decided; the mobile book has no camera
+      [r.el, r.glow, r.mirror, r.pool].forEach((el) => el.classList.remove('is-far', 'is-near'));
+      r.lit = -1;
+      r.near = null;
+    });
+
+    if (!isHall()) {
+      arts.forEach(r => {
+        r.btn.appendChild(r.captionEl);
+        r.el.prepend(r.glow);
+        track.appendChild(r.el);
+      });
+      planes.forEach(([el]) => { el.style.transform = ''; });
+      copyEl.style.transform = '';
+      observeArtwork();
+      return;
+    }
+
+    gallery.style.setProperty('--wall-h', L.wallH + 'px');
+    gallery.style.setProperty('--floor-y', L.floorY + 'px');
+    gallery.style.setProperty('--end-w', L.END_W + 'px');
+    // The wall and floor are a fixed stretch of panels that slides back by one
+    // panel at a time, so the hall can be any length without a layer to match.
+    [wallEl, floorEl].forEach((el) => {
+      el.style.left = -Math.ceil(L.pinW * 1.2 / PANEL) * PANEL + 'px';
+      el.style.width = Math.ceil(L.pinW * 3 / PANEL + 1) * PANEL + 'px';
+    });
+
+    const add = (cls, left, html) => {
       const el = document.createElement('div');
       el.className = cls;
       el.style.left = left + 'px';
+      el.innerHTML = html;
+      wallPlane.append(el);   // under the light, which is added below
+      dyn.push(el);
       return el;
     };
-
-    // The beam is a cone from a lamp, wider than a bay. It is centred on the
-    // bay's centre (the same x the works use) and its width is shared with CSS
-    // through --beam-w, so positioning and drawing cannot drift apart.
-    const beamW = Math.round(L.wallH * 1.5 * 0.62);
-    gallery.style.setProperty('--beam-w', beamW + 'px');
-    beams.length = 0;
-
     chapters.forEach((ch) => {
-      for (let k = 0; k <= ch.cols; k++) add(div('hall-pilaster', ch.bayX + k * L.COL_W));
-      // one lamp per bay
-      for (let k = 0; k < ch.cols; k++) {
-        const centre = ch.bayX + k * L.COL_W + L.COL_W / 2;
-        const el = div('hall-beam', centre - beamW / 2);
-        add(el);
-        beams.push({ el, centre, opacity: -1 });
-      }
-      const sign = div('hall-sign', ch.signX);
-      sign.innerHTML = '<h2 class="hall-sign-name"></h2><span class="hall-sign-count"></span>';
-      ch.signEl = sign;
-      add(sign);
+      ch.signEl = add('hall-sign', ch.x, '<h2></h2><span></span>');
+      // the lettering stands on the centrepiece's top edge, a little behind it
+      ch.signEl.style.bottom = (L.wallH - ch.lead.y + L.wallH * 0.006) + 'px';
+      ch.textEl = add('hall-text', ch.textX, '');
+      ch.textEl.style.width = L.textW + 'px';
     });
     paintSigns();
+    endWall.style.left = (L.hallW - L.END_W) + 'px';
+    endLight.style.left = (L.hallW - L.END_W * 1.3) + 'px';
 
-    if (end) end.style.height = (L.wallH + 40) + 'px';
-
-    visArts.forEach((rec) => {
-      rec.el.style.left = (rec.x + (L.COL_W - L.ART_W) / 2) + 'px';
-      rec.el.style.top  = (L.ROW_TOP + rec.rowPos * L.ROW_GAP) + 'px';
-      /* a little depth and a hair of rotation so the hang doesn't read as a
-         spreadsheet — deterministic, so it survives re-layout */
-      rec.el.style.transform =
-        'translateZ(' + (((rec.col * 7 + rec.row * 13) % 5) * 7) + 'px) rotateZ(' +
-        (((rec.col + rec.row) % 2 ? 0.55 : -0.55)) + 'deg)';
-      rec.centre = rec.x + L.COL_W / 2;
+    const floorDepth = L.pinH - L.floorY;
+    visArts.forEach((r) => {
+      const px = (el, x, y, w, h) => Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+      r.frame.appendChild(r.captionEl);
+      Object.assign(r.el.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px' });
+      px(r.glow, r.x - r.w * 0.42, r.y - r.h * 0.6, r.w * 1.84, r.h * 2.2);
+      // only works low on the wall have a reflection that lands on screen
+      const clear = L.wallH - r.y - r.h;
+      r.low = clear < floorDepth;
+      if (r.low) {
+        px(r.mirror, r.x, L.wallH + clear, r.w, Math.min(r.h, floorDepth * 1.3));
+        px(r.pool, r.x - r.w * 0.3, 0, r.w * 1.6, Math.min(620, r.w * 0.95));
+      }
+      // tab order and reading order follow the walk
+      wallPlane.append(r.glow);
+      mirrorPlane.append(r.mirror);
+      floorPlane.append(r.pool);
+      track.insertBefore(r.el, endWall);
     });
+    observeArtwork();
   }
 
   function paintSigns() {
+    const loc = v => (v && typeof v === 'object' ? (v[lang] || v.en || '') : (v || ''));
     chapters.forEach((ch) => {
       if (!ch.signEl) return;
-      ch.signEl.querySelector('.hall-sign-name').textContent = catName(ch.cat);
-      ch.signEl.querySelector('.hall-sign-count').textContent = worksLabel(ch.arts.length);
+      const p = PROJECTS[ch.lead.i];
+      ch.signEl.lang = ch.textEl.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      ch.signEl.firstChild.textContent = catName(ch.cat);
+      ch.signEl.lastChild.textContent = worksLabel(ch.count);
+      ch.textEl.textContent = loc(p.summary);
     });
   }
+  // museum label convention: the title, then the year
+  const workTitle = (p) => p.name + (p.year ? ', ' + p.year : '');
 
   /* ============================================================
      BUILD THE HALL
      ============================================================ */
   const arts = [];
-  const beams = [];
+  let groups = [];
+  let track, wallPlane, mirrorPlane, floorPlane, wallEl, floorEl, endWall, endLight;
+  let planes = [];   // [element, where it stands relative to the works]
   function buildRoom() {
-    room.innerHTML = '';
-
-    const wall = document.createElement('div');
-    wall.className = 'hall-wall';
-    room.appendChild(wall);
-
-    const floor = document.createElement('div');
-    floor.className = 'hall-floor';
-    room.appendChild(floor);
-
-    const seam = document.createElement('div');
-    seam.className = 'hall-seam';
-    room.appendChild(seam);
-
-    // pilasters, lamps and chapter signs are added by applyLayout(), which
-    // knows what is on the wall
-
-    const end = document.createElement('div');
-    end.className = 'hall-endwall';
-    // The end wall is a threshold, not a pitch. It used to carry the video
-    // portfolio CTA and repeated the studio tagline; both moved — the CTA to
-    // the first screen, the tagline is already the hero and the footer. What
-    // is left is just the line that hands you off to About.
-    end.innerHTML =
-      '<div class="hall-endwall-glow"></div>' +
-      '<div class="hall-endwall-title">Our Story<br><em>Starts</em></div>';
-    room.appendChild(end);
-
-    const frag = document.createDocumentFragment();
+    room.innerHTML =
+      '<div class="hall-sheet"><div class="hall-plane hall-plane--wall"><div class="hall-wall"></div></div></div>' +
+      '<div class="hall-sheet"><div class="hall-plane hall-plane--mirror"></div></div>' +
+      '<div class="hall-sheet"><div class="hall-plane hall-plane--floor"><div class="hall-floor"></div><i class="hall-endlight"></i></div></div>' +
+      '<div class="hall-sheet hall-sheet--works"><div class="hall-plane hall-track">' +
+      // The last light in the hall is SKAND's own, and it is a way through:
+      // it hands the visitor on to About.
+      '<a class="hall-endwall" href="#about" draggable="false"><span class="hall-endwall-title"></span></a></div></div>';
+    [track, wallPlane, mirrorPlane, floorPlane, wallEl, floorEl, endWall, endLight] =
+      ['track', 'plane--wall', 'plane--mirror', 'plane--floor', 'wall', 'floor', 'endwall', 'endlight'].map(c => room.querySelector('.hall-' + c));
+    // the works hang 42px proud of the wall, so they drift against it as you walk
+    planes = [[wallPlane, '-42px)'], [mirrorPlane, '0px)'], [floorPlane, '-42px) rotateX(90deg)'], [track, '0px)']];
+    if (!reduced.matches) room.classList.add('is-out');
 
     PROJECTS.forEach((p, i) => {
       const art = document.createElement('div');
-      art.className = 'hall-art';
-
-      const key = basename(p.img);
-      const man = IMAGE_MANIFEST[key] || {};
+      art.className = 'hall-art' + (p.hero ? ' is-lead' : '');
+      const man = IMAGE_MANIFEST[basename(p.img)] || {};
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'hall-art-btn';
       btn.dataset.idx = i;
-      btn.setAttribute('aria-label', p.brand + ' — ' + p.name);
-
-      // The caption sits INSIDE the frame and rides its hover lift, the way a
-      // wall label sits on the work itself. Overlaying it is also what lets
-      // three rows of 16:9 frames fit in a wall that still leaves floor below.
+      // The caption is only shown in the mobile book. In the hall the works
+      // hang clean and one large label names whichever you are standing at.
       btn.innerHTML =
         '<span class="hall-art-frame">' +
           '<i class="hall-art-lqip" style="background-image:url(' + LQIP(man) + ')"></i>' +
@@ -308,31 +378,30 @@
           // image drag, which swallows every pointermove after it — the hall
           // would stop following the cursor 40px in and the drag would commit
           '<img alt="" decoding="async" draggable="false" width="1000" height="563">' +
-          '<span class="hall-art-tag">SK / ' + pad2(i + 1) + '<b></b></span>' +
           '<span class="hall-art-caption">' +
             '<span class="hall-art-brand"></span>' +
             '<span class="hall-art-name"></span>' +
           '</span>' +
         '</span>';
-
       art.appendChild(btn);
-      frag.appendChild(art);
 
-      const rec = { i, el: art, btn, img: btn.querySelector('img'), centre: 0, x: 0, col: 0, row: 0, key: 0, on: true, shown: false, opacity: -1 };
-      rec.brandEl = btn.querySelector('.hall-art-brand');
-      rec.nameEl  = btn.querySelector('.hall-art-name');
-      rec.tagCat  = btn.querySelector('.hall-art-tag b');
-      rec.frame = btn.querySelector('.hall-art-frame');
-      rec.captionEl = btn.querySelector('.hall-art-caption');
+      const layer = (cls) => { const el = document.createElement('div'); el.className = cls; return el; };
+      const rec = {
+        i, el: art, btn, on: true, shown: false, lit: -1, near: null, light: '',
+        img: btn.querySelector('img'), frame: btn.querySelector('.hall-art-frame'),
+        captionEl: btn.querySelector('.hall-art-caption'),
+        brandEl: btn.querySelector('.hall-art-brand'), nameEl: btn.querySelector('.hall-art-name'),
+        // what the work does to the room: light on the wall, its reflection in
+        // the floor, and light across the floor
+        glow: layer('hall-glow'), mirror: layer('hall-mirror'), pool: layer('hall-pool')
+      };
+      rec.mirror.innerHTML = '<img alt="" decoding="async" draggable="false">';
       arts.push(rec);
     });
-
-    room.appendChild(frag);
 
     buildChips();
     applyLayout();
     renderCaptions();
-    observeArtwork();
   }
 
   /* ---------- category chips ---------- */
@@ -366,50 +435,111 @@
       const p = PROJECTS[i];
       rec.brandEl.textContent = p.brand;
       rec.nameEl.textContent = p.name;
-      rec.tagCat.textContent = catShort(p.cat);
       rec.btn.setAttribute('aria-label', p.brand + ' — ' + p.name + ' — ' + catName(p.cat));
     });
+    endWall.firstChild.innerHTML = T.gallery.end[lang];
+    endWall.lang = lang === 'zh' ? 'zh-CN' : 'en';
     paintSigns();
     paintChips();
     paintMobileLabels();
-    focused = -1;
-    shownCat = null;   // relabel the rail's category name in the next frame
+    focused = -1;      // repaint the label and the chapter in the next frame
+    shownCat = null;
+    labelled = -1;
   }
 
-  /* ---------- load the 1000x563 webp only as the camera nears it ---------- */
+  /* ---------- artwork loading ----------
+     In the hall the camera decides (see render): a work is fetched when it is
+     within about a screen and a half. The mobile book is ordinary scrolling
+     content, so an observer does it there. */
   let io = null;
   function observeArtwork() {
     if (io) io.disconnect();
-    if (!('IntersectionObserver' in window)) { loadAllArtwork(); return; }
+    io = null;
+    const first = visArts[0];
+    if (first && !first.shown) {
+      first.img.fetchPriority = 'high';   // the largest thing on the first screen
+      loadArtwork(first);
+    }
+    if (isHall()) return;
+    if (!('IntersectionObserver' in window)) { visArts.forEach(loadArtwork); return; }
     io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         const rec = arts.find(r => r.el === e.target);
-        if (rec && !rec.shown) { loadArtwork(rec); io.unobserve(e.target); }
+        if (rec) { loadArtwork(rec); io.unobserve(e.target); }
       });
     }, { rootMargin: '600px 0px' });
-    arts.forEach(r => io.observe(r.el));
-    // The opening bays are on screen before the observer's first callback, so
-    // do not make them wait for it: fetch them now, ahead of everything else.
-    visArts.slice(0, isHall() ? ROWS * 2 : 2).forEach((r) => {
-      r.img.fetchPriority = 'high';
-      r.img.decoding = 'sync';
-      loadArtwork(r);
-      io.unobserve(r.el);
-    });
+    visArts.forEach(r => io.observe(r.el));
   }
-  function loadAllArtwork() { arts.forEach((r) => { if (r.on) loadArtwork(r); }); }
   function loadArtwork(rec) {
     if (rec.shown) return;
     rec.shown = true;
     const p = PROJECTS[rec.i];
     const man = IMAGE_MANIFEST[basename(p.img)] || {};
-    const frame = rec.img.closest('.hall-art-frame');
-    const settle = () => frame.classList.add('is-loaded');
+    const settle = () => {
+      rec.frame.classList.add('is-loaded');
+      rec.mirror.firstChild.src = rec.img.src;   // same file, already decoded
+    };
     rec.img.addEventListener('load', settle, { once: true });
     rec.img.addEventListener('error', settle, { once: true });
-    rec.img.src = man.webp || p.img;
+    rec.img.src = (isHall() && man.wall) || man.webp || p.img;
     rec.img.alt = p.brand + ' — ' + p.name;
+    lightOf(rec);
+  }
+
+  /* ---------- the light a work gives off ----------
+     Read from the 20x11 placeholder every work already carries, so it costs no
+     request: lift the saturation, melt it by scaling through a few pixels, and
+     fade it to nothing at the edges. The left of the picture lights the left of
+     the wall, the way a real lightbox would. */
+  function lightOf(rec) {
+    if (rec.lightWork) return rec.lightWork;
+    rec.lightWork = new Promise((done) => {
+      const src = LQIP(IMAGE_MANIFEST[basename(PROJECTS[rec.i].img)]);
+      if (!src) { done(''); return; }
+      const im = new Image();
+      im.onerror = () => done('');
+      im.onload = () => {
+        const canvas = (w, h) => {
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const x = c.getContext('2d', { willReadFrequently: w < 30 });
+          x.imageSmoothingQuality = 'high';
+          return [c, x];
+        };
+        const [a, ax] = canvas(20, 11);
+        ax.drawImage(im, 0, 0, 20, 11);
+        const data = ax.getImageData(0, 0, 20, 11), px = data.data;
+        let peak = 1;
+        for (let k = 0; k < px.length; k += 4) peak = Math.max(peak, px[k], px[k + 1], px[k + 2]);
+        const gain = Math.min(2.2, 300 / peak);
+        for (let k = 0; k < px.length; k += 4) {
+          const l = px[k] * 0.3 + px[k + 1] * 0.59 + px[k + 2] * 0.11;
+          for (let c = 0; c < 3; c++) px[k + c] = (l + (px[k + c] - l) * 2) * gain;
+        }
+        ax.putImageData(data, 0, 0);
+        let from = a;
+        [[6, 4], [12, 8], [24, 16], [48, 32]].forEach(([w, h]) => {
+          const [c, x] = canvas(w, h);
+          x.drawImage(from, 0, 0, w, h);
+          from = c;
+        });
+        const [out, ox] = canvas(96, 64);
+        ox.drawImage(from, 0, 0, 96, 64);
+        ox.globalCompositeOperation = 'destination-in';
+        ox.scale(96, 64);
+        const fade = ox.createRadialGradient(0.5, 0.5, 0, 0.5, 0.5, 0.5);
+        // eased, so the light has no visible rim
+        for (let s = 0; s <= 10; s++) fade.addColorStop(s / 10, 'rgba(0,0,0,' + Math.pow(Math.cos(s / 10 * Math.PI / 2), 1.5).toFixed(3) + ')');
+        ox.fillStyle = fade;
+        ox.fillRect(0, 0, 1, 1);
+        rec.light = 'url(' + out.toDataURL() + ')';
+        rec.glow.style.backgroundImage = rec.pool.style.backgroundImage = rec.light;
+        done(rec.light);
+      };
+      im.src = src;
+    });
+    return rec.lightWork;
   }
 
   /* ============================================================
@@ -486,7 +616,7 @@
 
   // Both overlays share one iOS-safe scroll lock. Closing a work leaves the
   // index locked and keeps its own scroll position until the index closes.
-  let lockDepth = 0, lockedY = 0, previousScrollBehavior = '';
+  let lockDepth = 0, lockedY = 0, previousScrollBehavior = '', restorationTimer = 0;
   function lockPage() {
     if (lockDepth++ > 0) return;
     lockedY = window.scrollY;
@@ -501,6 +631,10 @@
     window.scrollTo(0, lockedY);
     document.documentElement.style.scrollBehavior = previousScrollBehavior;
     frozenScrollY = null;
+    // Not straight away: this often runs inside popstate, and Safari restores
+    // the old position after it if it finds 'auto' by then.
+    clearTimeout(restorationTimer);
+    restorationTimer = setTimeout(() => { if (!lockDepth) history.scrollRestoration = 'auto'; }, 400);
   }
   function syncOverlayInert() {
     document.getElementById('pageWrapper').inert = archive.open || viewer.open;
@@ -508,6 +642,10 @@
     archive.el.inert = viewer.open;
   }
   function pushOverlay(kind, source, i) {
+    // The overlays restore the page themselves (lockPage), sometimes to a new
+    // place: closing a work you paged to walks the hall there. Left on auto, the
+    // browser would put the old position back right after. Reset in unlockPage.
+    history.scrollRestoration = 'manual';
     history.pushState({ ...history.state, skandWorkOverlay: kind, skandWorkSource: source, skandWorkId: i,
       skandWorkSelection: source === 'featured' ? viewer.items.map(r => r.i) : null,
       skandWorkCategory: source === 'hall' ? activeCat : archive.cat }, '', location.href);
@@ -575,77 +713,108 @@
   let cam = 0, targetCam = 0, dragOffset = 0;
   let frozenScrollY = null;   // set while the viewer holds the page still
   let focused = -1, shownCat = null, rafId = 0, pinned = true;
+  let hovered = null, labelled = -1;
 
-  /* The room is tilted (rotateY) under a perspective, so a hall coordinate
-     does NOT land at cam + x on screen: the far end is both compressed and
-     pushed away. maxCam therefore has to be solved against the projection,
-     otherwise the walk stops short and the end wall never arrives. These
-     three values are read back off the CSS so there is one source of truth. */
-  let persp = 1200, originX = 0, tiltRad = 0, lastWalk = -1, lastEnd = -1;
-
+  /* The visitor walks along the wall with their head turned slightly down the
+     hall. The wall slides through a pivot fixed on screen (the vanishing point)
+     and turns around it, so a work is the same size at the end of the walk as
+     at the beginning. A hall coordinate x therefore does not land at x - cam on
+     screen; project() and camAt() are the two directions of that mapping.
+     persp, origin and yaw are read back off the CSS: one source of truth. */
+  let persp = 1200, originX = 0, baseYaw = 0, viewW = 1440;
+  let cosY = 1, sinY = 0;
   function readPerspective() {
     const cs = getComputedStyle(scene);
+    viewW = scene.clientWidth;
     persp = parseFloat(cs.getPropertyValue('--hall-persp')) || 1200;
-    const pct = parseFloat(cs.getPropertyValue('--hall-origin-x')) || 42;
-    originX = (pct / 100) * scene.clientWidth;
-    // the reduced-motion stylesheet drops the room's rotateY, so the camera
-    // maths has to drop it too or maxCam and the falloff solve a tilt that
-    // isn't being applied
-    tiltRad = reduced.matches
-      ? 0
-      : (parseFloat(cs.getPropertyValue('--hall-tilt')) || 4) * Math.PI / 180;
+    originX = (parseFloat(cs.getPropertyValue('--hall-origin-x')) || 46) / 100 * viewW;
+    baseYaw = parseFloat(cs.getPropertyValue('--hall-yaw')) || 0;
+    cosY = Math.cos(baseYaw * Math.PI / 180);
+    sinY = Math.sin(baseYaw * Math.PI / 180);
+  }
+  // screen x of hall coordinate x when the camera stands at c
+  function project(x, c) {
+    const s = x - c - originX;
+    return originX + s * cosY * persp / (persp + s * sinY);
+  }
+  // the camera position that puts hall coordinate x at screenX
+  function camAt(x, screenX) {
+    const d = screenX - originX;
+    return x - originX - d * persp / (persp * cosY - d * sinY);
+  }
+  const clampCam = (c) => Math.min(maxCam, Math.max(0, c));
+  const camFacing = (x) => clampCam(camAt(x, viewW / 2));
+  // Where to stand for one particular work: facing it, but no further than the
+  // stretch in which it is the current one, so the label agrees.
+  function camFor(r) {
+    const next = visArts[visArts.indexOf(r) + 1];
+    const to = Math.max(r.key + 2, next ? next.key - 2 : maxCam);
+    return clampCam(Math.min(to, Math.max(r.key + 2, camFacing(r.centre))));
   }
 
-  /* Screen x of hall coordinate x, given the room's translateX (always <= 0).
-     `cam` elsewhere is the positive distance walked, hence the negation. */
-  function projectX(x, camX) {
-    const cos = Math.cos(tiltRad), sin = Math.sin(tiltRad);
-    const z = -x * sin;                     // positive tilt recedes to the right
-    return originX + (camX + x * cos - originX) * (persp / (persp - z));
+  /* ---------- pace ----------
+     Scroll position is still the single source of truth, but the walk is not
+     uniform: it slows in front of every group of works, most of all at the
+     centrepieces, and picks up between them, so it is easy to stop at one.
+     `pace[k]` is the share of the scroll spent by the time the camera has
+     covered k/N of the hall. It only ever rises, so it works both ways. */
+  const PACE_N = 480;
+  const pace = new Float64Array(PACE_N + 1);
+  function buildPace() {
+    const leads = new Set(chapters.map(ch => ch.lead.group));
+    const stops = groups.map(g => leads.has(g) ? [camFacing(g.centre), viewW * 0.2, 1.7] : [camFacing(g.centre), viewW * 0.1, 1]);
+    for (let k = 1; k <= PACE_N; k++) {
+      const c = (k - 0.5) / PACE_N * maxCam;
+      let slow = 1;
+      stops.forEach(([s, reach, much]) => { const d = (c - s) / reach; slow += much * Math.exp(-d * d); });
+      pace[k] = pace[k - 1] + slow;
+    }
+    const all = pace[PACE_N];
+    for (let k = 1; k <= PACE_N; k++) pace[k] /= all;
+  }
+  function scrollShare(c) {
+    const f = maxCam > 0 ? clampCam(c) / maxCam * PACE_N : 0;
+    const k = Math.min(PACE_N - 1, Math.floor(f));
+    return pace[k] + (pace[k + 1] - pace[k]) * (f - k);
+  }
+  function camAtShare(p) {
+    let lo = 0, hi = PACE_N;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (pace[m] <= p) lo = m; else hi = m; }
+    const span = pace[hi] - pace[lo];
+    return (lo + (span > 0 ? (p - pace[lo]) / span : 0)) / PACE_N * maxCam;
   }
 
-  /* inverse: the translateX that puts hall x at screenX */
-  function camFor(x, screenX) {
-    const cos = Math.cos(tiltRad), sin = Math.sin(tiltRad);
-    const m = persp / (persp + x * sin);
-    return (screenX - originX) / m - x * cos + originX;
-  }
-
+  let copyX = 0, copyRight = 0;
   function measure() {
     sectionTop = gallery.offsetTop;
     const pin = gallery.querySelector('.gallery-pin');
     readPerspective();
-    // the end wall sits 18px proud of the back wall, so it projects slightly
-    // wider than a flush edge would — leave that much off the right edge
-    maxCam = Math.max(0, -camFor(L.hallW, scene.clientWidth - 26));
 
-    // Scroll length follows the walk length, at a constant pace of about a
-    // tenth of a screen of scrolling per bay. A fixed 280dvh made the hall fly
-    // when 45 works + chapter signs were on the wall and crawl when one
-    // category of 3 was. Below 1024 the section is a grid and sizes itself.
+    // Scroll length follows the walk length: two pixels of wall for one of
+    // scroll on average. Any faster and a small gesture overshoots the work you
+    // meant to stop at. Below 1024 the section sizes itself.
     if (isHall()) {
       const pinH = pin.offsetHeight;
-      const walk = maxCam <= 1
-        ? pinH * 0.25
-        : Math.min(pinH * 3.6, Math.max(pinH * 0.9, (maxCam / L.COL_W) * pinH * 0.118));
+      maxCam = Math.max(0, camAt(L.hallW, viewW + 24));   // the end wall runs off the edge
+      buildPace();
+      const walk = maxCam <= 1 ? pinH * 0.25 : Math.max(pinH * 0.9, maxCam / 2);
       // Let the end wall settle before normal scroll lifts the whole hall.
       const endHold = Math.round(pinH * 0.2);
       walkTravel = Math.round(walk);
       gallery.style.height = (pinH + walkTravel + endHold) + 'px';
+      copyX = copyEl.offsetLeft + copyEl.offsetWidth / 2;
+      copyRight = copyEl.offsetLeft + copyEl.offsetWidth;
     } else {
+      maxCam = 0;
       gallery.style.height = '';
       walkTravel = Math.max(1, gallery.offsetHeight - pin.offsetHeight);
     }
-    // When each work becomes "the current one": the camera position that puts
-    // its bay under the middle of the screen, staggered by row so the counter
-    // moves work by work instead of three at a time. Clamped, and kept
-    // non-decreasing, so the last work is reachable at the end of the walk and
-    // the counter can only move forward as the camera does.
-    const mid = scene.clientWidth / 2;
+    // When each work becomes "the current one": as its share of the group
+    // crosses the middle of the screen. Clamped and non-decreasing, so the last
+    // work is reachable and the counter only moves forward as the camera does.
     let prev = 0;
     visArts.forEach((r) => {
-      const k = -camFor(r.centre, mid) + r.row * L.COL_W / 3;
-      prev = Math.max(prev, Math.min(maxCam, Math.max(0, k)));
+      if (r.group) prev = Math.max(prev, clampCam(camAt(r.group.x + r.group.w * r.order - L.bay / 2, viewW / 2)));
       r.key = prev;
     });
     paintRail();
@@ -656,8 +825,7 @@
     // the document — window.scrollY reads 0 while it is held. Without this the
     // hall would snap back to work 01 behind the overlay and jump on close.
     const y = frozenScrollY !== null ? frozenScrollY : window.scrollY;
-    const p = Math.min(1, Math.max(0, (y - sectionTop) / walkTravel));
-    return p * maxCam;
+    return camAtShare(Math.min(1, Math.max(0, (y - sectionTop) / walkTravel)));
   }
 
   /* index into visArts of the work the camera has most recently reached */
@@ -669,68 +837,57 @@
     return f;
   }
 
-  /* the parts of the rail that depend on what is on the wall: totals, the
-     tick marks, and where each chapter begins along the track */
+  /* the parts of the rail that depend on what is on the wall: totals, and
+     where each chapter's centrepiece hangs along the track */
   function paintRail() {
     const n = visArts.length;
     if (railTotal) railTotal.textContent = pad2(n);
     if (viewer.total && !viewer.open) viewer.total.textContent = pad2(n);
     if (railTrack) railTrack.setAttribute('aria-valuemax', String(n));
     if (!railTicks) return;
-    const at = (c) => (maxCam > 0 ? Math.min(100, Math.max(0, c / maxCam * 100)) : 0);
-    const mid = scene.clientWidth / 2;
-    let html = '';
-    if (activeCat === 'all') {
-      // chapter boundaries, so the rail reads as a table of contents
-      chapters.forEach((ch) => {
-        const c = -camFor(ch.bayX + L.COL_W / 2, mid);
-        html += '<i class="is-chapter" style="left:' + at(c).toFixed(2) + '%"></i>';
-      });
-    } else {
-      // one tick per few works — 45 hairline marks reads as noise
-      const stepN = Math.max(1, Math.round(n / 9));
-      for (let k = 0; k < n; k += stepN) html += '<i style="left:' + at(visArts[k].key).toFixed(2) + '%"></i>';
-    }
-    railTicks.innerHTML = html;
+    railTicks.innerHTML = chapters.length < 2 || maxCam <= 0 ? '' : chapters.map(ch =>
+      '<i style="left:' + (camFacing(ch.lead.centre) / maxCam * 100).toFixed(2) + '%"></i>').join('');
   }
 
-  function render() {
-    room.style.setProperty('--cam-x', -cam + 'px');
+  /* One label for the whole hall: whichever work is under the pointer, or else
+     the one you are standing at. It waits for the camera to slow down, so it
+     never flickers through names mid-stride. */
+  function paintLabel(rec) {
+    if (!rec || rec.i === labelled) return;
+    labelled = rec.i;
+    const p = PROJECTS[rec.i];
+    nowEl.children[0].textContent = p.brand;
+    nowEl.children[1].textContent = workTitle(p);
+    if (!reduced.matches && nowEl.animate) nowEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+  }
 
-    if (isHall()) {
-      const vw = window.innerWidth;
-      const half = vw * 0.62;
-      for (let i = 0; i < visArts.length; i++) {
-        const rec = visArts[i];
-        // project, don't subtract — under the tilt, distance down the hall is
-        // not distance from the centre of the screen
-        const sx = projectX(rec.centre, -cam);
-        const d = Math.abs(sx - vw / 2) / half;
-        const o = Math.max(0.1, Math.min(1, 1.12 - d * 1.12));
-        if (Math.abs(o - rec.opacity) > 0.02) {
-          rec.el.style.opacity = o;
-          rec.opacity = o;
-        }
-        const live = o > 0.3;
-        if (rec.btn.style.pointerEvents !== (live ? '' : 'none')) {
-          rec.btn.style.pointerEvents = live ? '' : 'none';
-        }
-      }
-
-      // Only the lamp nearest the middle of the screen is lit, and the light
-      // hands over smoothly (smoothstep of the projected distance). The reach is
-      // 1.5 bays, so at most two beams are visible during a handover.
-      const reach = L.COL_W * 1.5;
-      for (let i = 0; i < beams.length; i++) {
-        const b = beams[i];
-        const k = Math.max(0, 1 - Math.abs(projectX(b.centre, -cam) - vw / 2) / reach);
-        const o = k * k * (3 - 2 * k);
-        if (Math.abs(o - b.opacity) > 0.01) {
-          b.el.style.opacity = o.toFixed(3);
-          b.opacity = o;
-        }
-      }
+  let pull = 0, yaw = 0, speed = 0;    // how the camera is held; see tick()
+  let lastPose = '', dimming = false, panelAt = NaN;
+  // dt in seconds; left out, everything lands at once (first paint, jumps)
+  function render(dt = Infinity) {
+    if (!isHall()) {
+      gallery.classList.remove('is-walking', 'is-away', 'is-fast');
+      return;
     }
+    const pose = [cam.toFixed(2), pull.toFixed(4), yaw.toFixed(3), focused, labelled, hovered && hovered.i, activeCat].join();
+    if (pose === lastPose && !dimming) return;     // standing still costs nothing
+    lastPose = pose;
+
+    // Written straight onto the few elements that move. As custom properties
+    // they would restyle every work in the hall on every frame.
+    const pose3d = 'translate3d(' + originX + 'px,0,' + (-170 * pull).toFixed(2) + 'px) rotateY(' + (baseYaw + yaw).toFixed(3) + 'deg) translate3d(' + (-cam - originX).toFixed(2) + 'px,0,';
+    planes.forEach(([el, stand]) => { el.style.transform = pose3d + stand; });
+    const panel = originX + Math.floor(cam / PANEL) * PANEL;
+    if (panel !== panelAt) {
+      panelAt = panel;
+      wallEl.style.transform = floorEl.style.transform = 'translate3d(' + panel + 'px,0,0)';
+    }
+
+    // The opening text is lettered on the same wall, so it is walked past.
+    const shift = project(copyX, cam) - project(copyX, 0);
+    const away = copyRight + shift < -40;
+    copyEl.style.transform = away ? '' : 'translate3d(' + shift.toFixed(2) + 'px,0,0)';
+    gallery.classList.toggle('is-away', away);
 
     const f = focusIndexFor(cam);
     if (f !== focused) {
@@ -738,61 +895,131 @@
       if (railCount) railCount.textContent = pad2(f + 1);
       if (railTrack) railTrack.setAttribute('aria-valuenow', String(f + 1));
     }
-    // Show the next chapter's tag shortly before its first work reaches the
-    // centre. Keep the work count tied to the actual camera position.
-    const tagCam = Math.min(maxCam, cam + (isHall() ? L.COL_W * 0.4 : 0));
-    const tagIndex = focusIndexFor(tagCam);
-    const showHere = activeCat === 'all' && visArts.length ? PROJECTS[visArts[tagIndex].i].cat : '';
-    if (showHere !== shownCat) {
-      shownCat = showHere;
-      if (railCat) railCat.textContent = showHere ? catName(showHere) : '';
-      if (catsEl) {
-        catsEl.querySelectorAll('.gallery-cat').forEach((b) => b.classList.toggle('is-here', !!showHere && b.dataset.cat === showHere));
+
+    const half = viewW / 2, settle = ease(5.5, dt);
+    dimming = false;
+    for (let i = 0; i < visArts.length; i++) {
+      const r = visArts[i];
+      const sx = project(r.centre, cam);
+      const reach = r.w * 0.95;        // the light is wider than the work
+      const near = sx > -reach - 120 && sx < viewW + reach + 120;
+      if (!r.shown && sx > -viewW && sx < viewW * 2.4) loadArtwork(r);
+      if (near !== r.near) {
+        r.near = near;
+        if (near) r.lit = -1;
+        r.el.classList.toggle('is-far', !near);
+        r.glow.classList.toggle('is-near', near);
+        r.mirror.classList.toggle('is-near', near && r.low);
+        r.pool.classList.toggle('is-near', near && r.low);
+      }
+      if (!near) continue;
+      // Full light in front of you, falling to standby at the edges; the work
+      // you are standing at is a step brighter than its neighbours.
+      const d = Math.abs(sx - half) / (half * 1.25);
+      const here = i === focused || r === hovered;
+      const goal = here ? 1 : Math.max(0.24, Math.min(0.68, 1.12 - d * 0.95));
+      // Eased here rather than with a CSS transition: the goal moves with the
+      // camera, and restarting dozens of transitions a frame is what costs.
+      let lit = r.lit < 0 ? goal : r.lit + (goal - r.lit) * settle;
+      if (Math.abs(goal - lit) < 0.008) lit = goal; else dimming = true;
+      if (lit !== r.lit) {
+        r.lit = lit;
+        r.el.style.opacity = lit.toFixed(3);
+        r.glow.style.opacity = (Math.pow(lit, 1.4) * 0.92).toFixed(3);
+        if (r.low) {
+          r.mirror.style.opacity = lit.toFixed(3);
+          r.pool.style.opacity = (Math.pow(lit, 1.4) * 0.8).toFixed(3);
+        }
       }
     }
-    const frac = maxCam > 0 ? Math.min(1, Math.max(0, cam / maxCam)) : 0;
-    if (railFill) railFill.style.width = (frac * 100) + '%';
-    if (railKnob) railKnob.style.left = (frac * 100) + '%';
 
-    // First-screen copy leaves over the first 10% of the walk. Keyed to the
-    // camera (not to raw scroll px against the walk distance) and fed to
-    // CSS as a continuous --walk, so it dissolves as you go instead of snapping.
-    // Desktop only: below 1024 the copy is an ordinary block in the grid.
-    const walk = isHall() ? Math.min(1, Math.max(0, frac / 0.10)) : 0;
-    if (Math.abs(walk - lastWalk) > 0.004 || (walk === 0) !== (lastWalk === 0)) {
-      lastWalk = walk;
-      gallery.style.setProperty('--walk', walk.toFixed(3));
-      gallery.classList.toggle('is-away', walk >= 0.98);
-    }
-    gallery.classList.toggle('is-walking', isHall() && frac > 0.02);
+    const fast = Math.abs(speed) > 1500;
+    gallery.classList.toggle('is-fast', fast && !hovered);
+    if (!fast || hovered) paintLabel(hovered || visArts[focused]);
 
-    // last 12% of the walk: the right-hand shade lifts so the end wall can read
-    const endT = isHall() ? Math.min(1, Math.max(0, (frac - 0.88) / 0.12)) : 0;
-    const end = endT * endT * (3 - 2 * endT);
-    if (Math.abs(end - lastEnd) > 0.004) {
-      lastEnd = end;
-      gallery.style.setProperty('--end', end.toFixed(3));
+    // Name the next chapter shortly before its centrepiece reaches the middle.
+    const at = visArts[focusIndexFor(Math.min(maxCam, cam + viewW * 0.12))];
+    const showHere = activeCat === 'all' && at ? PROJECTS[at.i].cat : '';
+    if (showHere !== shownCat) {
+      shownCat = showHere;
+      if (catsEl) catsEl.querySelectorAll('.gallery-cat').forEach((b) => b.classList.toggle('is-here', !!showHere && b.dataset.cat === showHere));
     }
+    const frac = maxCam > 0 ? cam / maxCam : 0;
+    if (railFill) railFill.style.transform = 'scaleX(' + frac.toFixed(4) + ')';
+    if (railKnob) railKnob.style.left = (frac * 100).toFixed(2) + '%';
+    gallery.classList.toggle('is-walking', cam > 60);
+    gallery.classList.toggle('is-arriving', maxCam > 0 && maxCam - cam < L.END_W);
   }
 
-  function tick() {
-    const base = scrollCam();
-    targetCam = Math.min(maxCam, Math.max(0, base + dragOffset));
-    cam = reduced.matches ? targetCam : cam + (targetCam - cam) * 0.12;
+  /* ---------- how the camera is held ----------
+     At speed the visitor steps back from the wall and turns to look where they
+     are going; as they slow, the hall comes back up close. Standing still, the
+     pointer turns the head a degree or so. All of it is relative to the pivot,
+     so none of it moves the walk itself. */
+  let look = 0, lastTick = 0, pointerX = -1, pointerY = -1;
+  const ease = (k, dt) => 1 - Math.exp(-k * dt);   // same feel at 60 and 120Hz
+  function tick(now) {
+    const dt = Math.min(0.05, lastTick ? (now - lastTick) / 1000 : 1 / 60);
+    lastTick = now;
+    targetCam = clampCam(scrollCam() + dragOffset);
+    const before = cam;
+    cam = reduced.matches ? targetCam : cam + (targetCam - cam) * ease(11, dt);
     if (Math.abs(targetCam - cam) < 0.4) cam = targetCam;
-    render();
+    if (!reduced.matches && dt > 0) {
+      speed += ((cam - before) / dt - speed) * ease(9, dt);
+      const pace = Math.max(-1, Math.min(1, speed / 5200));
+      pull += (Math.abs(pace) - pull) * ease(3.2, dt);
+      yaw += (pace * 3 + (dragging ? 0 : look * 1.1) - yaw) * ease(3.6, dt);
+      if (Math.abs(speed) < 1) {
+        // The wall has come to rest under a pointer that did not move: light the
+        // work it is now over, which is the one a click would open.
+        if (speed && !dragging && pointerX >= 0) hovered = recAt(document.elementFromPoint(pointerX, pointerY));
+        speed = 0;
+      }
+      if (pull < 0.0004) pull = 0;
+    }
+    render(reduced.matches ? Infinity : dt);
     rafId = requestAnimationFrame(tick);
   }
 
   function startLoop() {
     if (!isHall()) return;
     if (rafId) return;
+    lastTick = 0;
     rafId = requestAnimationFrame(tick);
   }
   function stopLoop() {
     if (!rafId) return;
     cancelAnimationFrame(rafId);
     rafId = 0;
+  }
+  // put the camera where the page is, with no walk in between
+  function snapCam() {
+    cam = targetCam = scrollCam();
+    speed = 0;
+    lastPose = '';
+    render();
+  }
+
+  /* ---------- lights ----------
+     The hall opens dark and the works come on one group after another, walking
+     away from you. Used once on arrival and again when a category re-hangs. */
+  let lightsTimer = 0;
+  function lightsOn() {
+    if (!room.classList.contains('is-out')) return;
+    clearTimeout(lightsTimer);
+    const lit = isHall() ? visArts.filter(r => r.near) : [];
+    const first = lit.length ? lit[0].group.n : 0;
+    lit.forEach((r) => [r.el, r.glow, r.mirror, r.pool].forEach((el, k) => {
+      el.style.transitionDelay = ((r.group.n - first) * 170 + r.order * 150 + (k ? 90 : 0)).toFixed(0) + 'ms';
+    }));
+    room.classList.add('is-lighting');
+    void room.offsetWidth;
+    room.classList.remove('is-out');
+    lightsTimer = setTimeout(() => {
+      room.classList.remove('is-lighting');
+      lit.forEach((r) => [r.el, r.glow, r.mirror, r.pool].forEach((el) => { el.style.transitionDelay = ''; }));
+    }, 2200);
   }
 
   /* ============================================================
@@ -804,11 +1031,12 @@
      scroll-behavior, and html sets `scroll-behavior: smooth` (index.html:33),
      so 'auto' would still animate. */
   function scrollToCam(c, smooth = true) {
-    const frac = maxCam > 0 ? Math.min(1, Math.max(0, c / maxCam)) : 0;
-    window.scrollTo({ top: sectionTop + frac * walkTravel, behavior: smooth ? 'smooth' : 'instant' });
+    window.scrollTo({ top: sectionTop + scrollShare(c) * walkTravel, behavior: smooth && !reduced.matches ? 'smooth' : 'instant' });
   }
 
   let dragging = false, dragX = 0, startX = 0, startY = 0, didDrag = false;
+  let flick = 0, flickAt = 0;   // px/ms of the last stretch of a drag
+  let pressed = null;           // the work under the pointer when it went down
 
   const DRAG_SLOP = 8;   // px from the press point before it is a drag, not a click
 
@@ -818,6 +1046,13 @@
     dragX = startX = e.clientX;
     startY = e.clientY;
     didDrag = false;
+    flick = 0;
+    flickAt = e.timeStamp;
+    // Pressing stops the walk where it stands, and the work that was under the
+    // pointer is the one a click opens, even if the wall slid on a little before
+    // the release (the browser then reports the click on neither work).
+    pressed = recAt(e.target);
+    if (Math.abs(targetCam - cam) > 1) scrollToCam(cam, false);
     // No setPointerCapture anywhere in this drag. Capturing on press retargets
     // pointerup/click to .gallery-scene, so a tap on a work never opens it;
     // capturing later (once past the slop) silently starves pointermove of
@@ -838,13 +1073,15 @@
     }
     const dx = e.clientX - dragX;
     dragX = e.clientX;
+    flick += (dx / Math.max(1, e.timeStamp - flickAt) - flick) * 0.4;
+    flickAt = e.timeStamp;
     dragOffset -= dx;
     const raw = scrollCam() + dragOffset;
     if (raw < 0) dragOffset -= raw;
     if (raw > maxCam) dragOffset -= raw - maxCam;
   });
 
-  function endDrag() {
+  function endDrag(e) {
     if (!dragging) return;
     dragging = false;
     scene.classList.remove('is-dragging');
@@ -857,9 +1094,11 @@
     // scroll ran with dragOffset already zeroed, so the target fell back to the
     // pre-drag scroll position and then crawled forward again: the rebound.
     // An instant scroll plus a zeroed offset leaves the target unchanged, and
-    // the camera's own easing does the settling.
-    const committed = Math.min(maxCam, Math.max(0, scrollCam() + dragOffset));
-    scrollToCam(committed, false);
+    // the camera's own easing does the settling. A flick just moves the target
+    // further on in the direction of the throw.
+    const thrown = !reduced.matches && e.type === 'pointerup' && e.timeStamp - flickAt < 70
+      ? Math.max(-1100, Math.min(1100, -flick * 420)) : 0;
+    scrollToCam(clampCam(scrollCam() + dragOffset + thrown), false);
     dragOffset = 0;
   }
   window.addEventListener('pointerup', endDrag);
@@ -869,12 +1108,62 @@
   // a click on an artwork is a click, not a drag (dragging back to the press
   // point is still a drag, hence a latched flag rather than a distance test)
   scene.addEventListener('click', (e) => {
-    if (didDrag) return;
-    const btn = e.target.closest('.hall-art-btn');
+    if (didDrag) { e.preventDefault(); return; }
+    // detail is 0 for a click made with the keyboard, which has no press
+    const btn = isHall() && e.detail && pressed ? pressed.btn : e.target.closest('.hall-art-btn');
+    pressed = null;
     if (!btn) return;
     openViewer(Number(btn.dataset.idx));
   });
 
+  const recAt = (el) => { const b = el && el.closest && el.closest('.hall-art-btn'); return b ? arts[Number(b.dataset.idx)] : null; };
+  scene.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && isHall() && !dragging) hovered = recAt(e.target); });
+  scene.addEventListener('pointerleave', () => { hovered = null; });
+  gallery.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || !isHall()) return;
+    look = Math.max(-1, Math.min(1, e.clientX / viewW * 2 - 1));
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+  }, { passive: true });
+  gallery.addEventListener('pointerleave', () => { look = 0; pointerX = -1; });
+
+  /* A sideways swipe (or shift + wheel) moves the wall with the fingers, pixel
+     for pixel. The first event settles which way a gesture runs, so a slightly
+     crooked vertical scroll stays a scroll. Swiping back at the entrance is left
+     to the browser, which uses it to go back a page. */
+  let swipe = '', swipeAt = 0, swipeCam = 0;
+  scene.addEventListener('wheel', (e) => {
+    if (!isHall() || !pinned || viewer.open || archive.open || e.ctrlKey) return;
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewW : 1;
+    const dx = e.deltaX * unit;
+    if (e.timeStamp - swipeAt > 160) {
+      const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      swipeCam = scrollCam();
+      swipe = sideways && !(dx < 0 && swipeCam <= 0) ? 'wall' : 'page';
+    }
+    swipeAt = e.timeStamp;
+    if (swipe !== 'wall') return;
+    e.preventDefault();
+    swipeCam = clampCam(swipeCam + dx);
+    scrollToCam(swipeCam, false);
+  }, { passive: false });
+
+  // Focusing a work that is far down the hall makes the browser scroll whatever
+  // box clips it, even one with overflow hidden, and the hall slides out of
+  // view. The camera does the walking, so nothing here may scroll sideways.
+  gallery.addEventListener('scroll', (e) => { if (isHall() && e.target.scrollLeft) e.target.scrollLeft = 0; }, true);
+
+  // Tabbing to a work further down the hall walks there.
+  scene.addEventListener('focusin', (e) => {
+    const rec = recAt(e.target);
+    if (!isHall() || viewer.open) return;
+    if (rec && rec.btn.matches(':focus-visible')) {
+      const sx = project(rec.centre, scrollCam());
+      if (sx < viewW * 0.2 || sx > viewW * 0.8) scrollToCam(camFor(rec));
+    } else if (e.target === endWall && endWall.matches(':focus-visible')) scrollToCam(maxCam);
+  });
+
+  let keyCam = 0, keyAt = 0;
   document.addEventListener('keydown', (e) => {
     if (!pinned || !isHall() || gallery.hidden) return;
     if (viewer.open || archive.open) return;
@@ -882,9 +1171,15 @@
     if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
-    // one bay of walk per press (about three works)
-    const step = L.COL_W;
-    scrollToCam(scrollCam() + (e.key === 'ArrowRight' ? step : -step));
+    // One group of works per press. While a glide is still running, count from
+    // where it is heading, so quick presses add up.
+    const from = performance.now() - keyAt < 900 ? keyCam : scrollCam();
+    const stops = [0, ...groups.map(g => camFacing(g.centre)), maxCam];
+    const next = e.key === 'ArrowRight' ? stops.find(c => c > from + 12) : stops.reverse().find(c => c < from - 12);
+    if (next === undefined) return;
+    keyCam = next;
+    keyAt = performance.now();
+    scrollToCam(next);
   });
 
   /* ---------- progress rail: click and drag ---------- */
@@ -912,8 +1207,7 @@
 
   /* ---------- category filter ----------
      Fade the wall out, re-hang it, walk back to the entrance, fade in. The
-     fade is on the works (the room itself cannot take an opacity: anything
-     below 1 flattens preserve-3d and the hall would pop flat for a moment). */
+     fade is on the works and their light, so the room itself stays put. */
   let switchTimer = 0;
   function setCategory(cat) {
     if (cat === activeCat || (cat !== 'all' && !catCount[cat])) return;
@@ -926,17 +1220,17 @@
       applyLayout();
       measure();
       dragOffset = 0;
+      hovered = null;
       if (isHall()) window.scrollTo({ top: sectionTop, behavior: 'instant' });
-      cam = targetCam = scrollCam();
-      lastWalk = lastEnd = -1;
-      render();
-      room.classList.remove('is-out');
+      snapCam();
+      lightsOn();
     };
 
     clearTimeout(switchTimer);
     if (!isHall() || reduced.matches) { relayout(); return; }
+    room.classList.remove('is-lighting');
     room.classList.add('is-out');
-    switchTimer = setTimeout(relayout, 220);
+    switchTimer = setTimeout(relayout, 260);
   }
 
   /* ============================================================
@@ -966,7 +1260,11 @@
     open: false,
     items: [],
     source: 'hall',
-    lastFocus: null
+    lastFocus: null,
+    from: 0,          // the work it was opened on
+    lifted: null,     // the frame on the wall it was taken from
+    flight: null,
+    hideTimer: 0
   };
 
   /* Three stages, so the picture is on screen almost immediately and then
@@ -1016,6 +1314,9 @@
     viewer.lqip.src = LQIP(man);
     viewer.loading.hidden = true;
     paintPanel();
+    lightOf(arts[i]).then((light) => {
+      if (token === loadToken) viewer.el.style.setProperty('--viewer-light', light || 'none');
+    });
 
     const settle = () => {
       if (token !== loadToken) return;
@@ -1054,9 +1355,40 @@
     full.src = man.full || p.img;
   }
 
+  /* ---------- lifting a work off the wall ----------
+     The picture travels between its place on the wall (or in the index) and the
+     viewer, so opening a work reads as stepping up to it. Measured from the
+     real, already projected frame, and skipped when there is nothing on screen
+     to travel from or motion is reduced. */
+  function placeOf(i) {
+    if (viewer.source === 'index') return archive.grid.querySelector('[data-idx="' + i + '"] .work-index-frame');
+    return arts[i] && arts[i].on ? arts[i].frame : null;
+  }
+  function fly(place, out) {
+    if (viewer.flight) viewer.flight.cancel();
+    viewer.flight = null;
+    viewer.el.classList.remove('is-flying');
+    if (!place || reduced.matches || !viewer.frame.animate) return null;
+    const a = place.getBoundingClientRect(), b = viewer.frame.getBoundingClientRect();
+    if (!a.width || !b.width || a.right < 0 || a.left > window.innerWidth || a.bottom < 0 || a.top > window.innerHeight) return null;
+    const there = 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + a.width / b.width + ')';
+    viewer.el.classList.add('is-flying');
+    viewer.flight = viewer.frame.animate(
+      out ? [{ transform: 'none' }, { transform: there }] : [{ transform: there }, { transform: 'none' }],
+      { duration: out ? 460 : 640, easing: out ? 'cubic-bezier(.5,0,.2,1)' : 'cubic-bezier(.2,.75,.2,1)', fill: out ? 'forwards' : 'none' });
+    return viewer.flight;
+  }
+  function putBack() {
+    if (viewer.lifted) viewer.lifted.classList.remove('is-lifted');
+    viewer.lifted = null;
+  }
+
   function openViewer(i, source = isHall() ? 'hall' : 'featured', push = true) {
     if (!viewer.el || viewer.open) return;
+    clearTimeout(viewer.hideTimer);
+    putBack();
     viewer.source = source;
+    viewer.from = i;
     viewer.items = (source === 'index' ? archive.items : source === 'featured' ? featuredArts() : visArts).slice();
     // Reopening history on a later day keeps the original six-work context.
     const saved = history.state?.skandWorkSelection;
@@ -1070,9 +1402,22 @@
       ? archive.grid.querySelector('[data-idx="' + i + '"]') || archive.close
       : arts[i].btn;
     viewer.el.hidden = false;
+    const place = placeOf(i);
+    if (fly(place, false)) {
+      viewer.lifted = place;
+      place.classList.add('is-lifted');
+      // the wall already holds this picture decoded: carry it, don't reload it
+      const onWall = place.querySelector('img');
+      if (onWall && onWall.complete && onWall.naturalWidth) {
+        viewer.img.src = onWall.currentSrc || onWall.src;
+        viewer.frame.classList.add('is-loaded');
+        viewer.img.classList.add('is-loaded');
+      }
+    }
     requestAnimationFrame(() => { if (viewer.open) viewer.el.classList.add('is-open'); });
 
     viewer.open = true;
+    hovered = null;
     lockPage();
     syncOverlayInert();
     if (push) pushOverlay('viewer', source, i);
@@ -1085,13 +1430,33 @@
     viewer.open = false;
     loadToken++;   // abandon any in-flight original
     viewer.el.classList.remove('is-open');
+    putBack();
 
+    // If the visitor paged on to another work, walk the hall there behind the
+    // viewer, so the picture goes home to its own place on the wall.
+    const inHall = viewer.source === 'hall' && isHall() && arts[viewer.idx].on;
+    if (inHall && viewer.idx !== viewer.from) {
+      lockedY = Math.round(sectionTop + scrollShare(camFor(arts[viewer.idx])) * walkTravel);
+      viewer.lastFocus = arts[viewer.idx].btn;
+    }
     syncOverlayInert();
     unlockPage();
+    if (inHall) snapCam();
     const returnFocus = viewer.lastFocus?.getClientRects().length ? viewer.lastFocus
       : archive.open ? archive.close : document.querySelector('.nav-logo a');
     returnFocus?.focus({ preventScroll: true });
-    setTimeout(() => { if (!viewer.open) viewer.el.hidden = true; }, 320);
+
+    const place = placeOf(viewer.idx);
+    const flying = fly(place, true);
+    if (flying) { viewer.lifted = place; place.classList.add('is-lifted'); }
+    viewer.hideTimer = setTimeout(() => {
+      if (viewer.open) return;
+      putBack();
+      viewer.el.hidden = true;
+      if (viewer.flight) viewer.flight.cancel();
+      viewer.flight = null;
+      viewer.el.classList.remove('is-flying');
+    }, flying ? 460 : 320);
   }
 
   function step(dir) {
@@ -1193,10 +1558,20 @@
   buildArchiveFilters();
   buildRoom();
   measure();
-  cam = targetCam = scrollCam();
-  render();
+  pull = reduced.matches ? 0 : 0.9;   // arrive a few steps back, and walk up
+  snapCam();
   startLoop();
   restoreOverlayHistory();
+
+  // Bring the lights up once the first work is ready to be seen, but never
+  // keep a visitor on a slow line waiting in the dark for it.
+  {
+    const first = visArts.find(r => r.near) || visArts[0];
+    const ready = first && !first.img.complete
+      ? new Promise((r) => { first.img.addEventListener('load', r, { once: true }); first.img.addEventListener('error', r, { once: true }); })
+      : Promise.resolve();
+    Promise.race([ready, new Promise((r) => setTimeout(r, 900))]).then(lightsOn);
+  }
 
   // Stop the rAF loop whenever the hall is off-screen. scripts/logo/* runs a
   // Pixi app with its own ticker, and the two must not compete for the frame.
@@ -1216,7 +1591,7 @@
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopLoop();
-    else if (pinned) { cam = targetCam = scrollCam(); startLoop(); }
+    else if (pinned) { snapCam(); startLoop(); }
   });
 
   let resizeTimer = 0;
@@ -1227,11 +1602,9 @@
       measure();
       if (!isHall()) {
         stopLoop();
-        arts.forEach(r => { r.el.style.opacity = ''; r.btn.style.pointerEvents = ''; });
       } else if (pinned) startLoop();
-      cam = targetCam = scrollCam();
+      snapCam();
       syncHallActive();
-      render();
     }, 140);
   }, { passive: true });
 

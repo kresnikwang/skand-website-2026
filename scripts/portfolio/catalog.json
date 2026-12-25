@@ -6,6 +6,7 @@
     "name": "The One — China & Global Finals",
     "metadataSource": "ocr-reviewed",
     "id": "brand-imc-01",
+    "hero": true,
     "year": "2026",
     "summary": {
       "en": "End-to-end creative for the China debut of Jordan's global 1-on-1 finals: the tournament's visual world, teaser film, social rollout and on-site graphics.",
@@ -31,6 +32,7 @@
     "name": "Dong Dan Visual",
     "metadataSource": "ocr-reviewed",
     "id": "brand-imc-03",
+    "hero": true,
     "year": "2026",
     "summary": {
       "en": "A new visual identity and content suite for the 2026 Next Stop Dong Dan tournament and products, shot with an international production crew.",
@@ -94,6 +96,7 @@
     "name": "WSP Series Launch",
     "metadataSource": "ocr-reviewed",
     "id": "brand-imc-08",
+    "hero": true,
     "rev": "20261112",
     "year": "2026",
     "summary": {
@@ -121,6 +124,7 @@
     "name": "CNY Brand Campaign",
     "metadataSource": "ocr-reviewed",
     "id": "brand-imc-10",
+    "hero": true,
     "summary": {
       "en": "Full campaign assets for Converse's Chinese New Year campaigns: concepts, messaging, main films, key visuals, lookbooks and styling motion content.",
       "zh": "Converse 新春战役全套物料：概念、文案、主片、主视觉、型录与造型动态内容。"
@@ -221,6 +225,7 @@
     "name": "Air Max 95 Family Reunion",
     "metadataSource": "ocr-reviewed",
     "id": "product-05",
+    "hero": true,
     "year": "2025",
     "summary": {
       "en": "Four Hong Kong musicians, followed through neon streets, night markets and milk tea shops, for the Air Max 95.",
@@ -284,6 +289,7 @@
     "name": "Genesis",
     "metadataSource": "ocr-reviewed",
     "id": "product-10",
+    "hero": true,
     "year": "2025",
     "summary": {
       "en": "Concept-to-production creative assets for Salomon's key trail running shoe, Genesis, with the Greater China team.",
@@ -310,6 +316,7 @@
     "name": "Color Shell Collection",
     "metadataSource": "ocr-reviewed",
     "id": "product-12",
+    "hero": true,
     "year": "2025",
     "summary": {
       "en": "Creative concept, visual direction, key visuals, stills and a brand video for Peak Performance's FW25 Color Shell launch.",
@@ -347,6 +354,7 @@
     "name": "Kids Drips",
     "metadataSource": "ocr-reviewed",
     "id": "product-15",
+    "hero": true,
     "summary": {
       "en": "A kids campaign built on the belief that Jordan kids can achieve anything they set their minds to, once they have the drip.",
       "zh": "Jordan 儿童系列战役：Jordan 小孩相信只要用心就无所不能，但首先得有型。"
@@ -447,6 +455,7 @@
     "name": "Pets Collection",
     "metadataSource": "ocr-reviewed",
     "id": "product-23",
+    "hero": true,
     "summary": {
       "en": "Product shoots, campaign films and key visuals for Le Creuset's Pets Collection, in the brand's saturated colour.",
       "zh": "为 Le Creuset 宠物系列上市执导产品拍摄、战役影片与主视觉，延续品牌标志性的饱和色彩。"
@@ -485,6 +494,7 @@
     "name": "EK Fast Tour Social Content",
     "metadataSource": "ocr-reviewed",
     "id": "social-03",
+    "hero": true,
     "year": "2024",
     "summary": {
       "en": "Rapid-turnaround brand voice content for Eliud Kipchoge’s 2024 China Tour, pre-engineered with story arcs and production templates around “Winning Isn’t Comfortable.”",
@@ -536,6 +546,7 @@
     "name": "Kobe Protro Brand Film",
     "metadataSource": "ocr-reviewed",
     "id": "social-07",
+    "hero": true,
     "year": "2024",
     "summary": {
       "en": "Three short brand films built on “Betterment Is an Infinite Journey” for the Kobe 9 Halo launch, starring Cui Yongxi, high-school standout Zhao Ling and hooper Guo Yang.",
@@ -562,6 +573,7 @@
     "name": "CHBL Social Video — None Like Us",
     "metadataSource": "ocr-reviewed",
     "id": "social-09",
+    "hero": true,
     "year": "2025–2026",
     "summary": {
       "en": "CTA teaser and Finals preheat social films for the 2025–26 CHBL season under “None Like Us,” rallying high-school basketball culture nationwide.",
@@ -575,6 +587,7 @@
     "name": "2025 RISE — 打出名堂",
     "metadataSource": "ocr-reviewed",
     "id": "social-10",
+    "hero": true,
     "year": "2025",
     "summary": {
       "en": "Athlete-centered social documentary storytelling for the 2025 Nike Basketball RISE return, following young ballers through trials, call-outs and breakthroughs.",
@@ -613,6 +626,7 @@
     "name": "Tmall Kids Engagement",
     "metadataSource": "ocr-reviewed",
     "id": "digital-02",
+    "hero": true,
     "year": "2025",
     "summary": {
       "en": "A three-phase gamified campaign on Nike Tmall Kids for parents and kids to play together: 283.7K visitors and ¥13.9M GMV.",
@@ -652,6 +666,7 @@
     "name": "Member Days Engagement Hub",
     "metadataSource": "ocr-reviewed",
     "id": "digital-05",
+    "hero": true,
     "year": "2024",
     "summary": {
       "en": "\"Member Land\", a clay-crafted digital world for Nike Member Days across the Nike App and WeChat mini program, lifting app traffic by over 52%.",
@@ -665,6 +680,7 @@
     "name": "Olympics \"Road to Paris\" Air Hub",
     "metadataSource": "ocr-reviewed",
     "id": "digital-06",
+    "hero": true,
     "year": "2024",
     "summary": {
       "en": "A digital hub with AR shoe try-on for Nike's Air for Athletes collection, launched for the Paris 2024 Olympics and Paralympics.",
@@ -690,6 +706,7 @@
     "name": "Festival H5",
     "metadataSource": "ocr-reviewed",
     "id": "digital-08",
+    "hero": true,
     "summary": {
       "en": "An interactive vinyl-turntable H5 for the Jordan Music Festival store, with a 90-second average stay.",
       "zh": "为 Jordan 音乐节店铺打造黑胶唱机互动 H5，平均停留 90 秒。"
@@ -779,6 +796,7 @@
     "name": "Luka 4 OOH",
     "metadataSource": "ocr-reviewed",
     "id": "design-01",
+    "hero": true,
     "year": "2025",
     "summary": {
       "en": "Contributing to the signature basketball court design and creating release design for Jordan's SU25 Luka 4 campaign, online and offline.",
@@ -792,6 +810,7 @@
     "name": "Retail Design",
     "metadataSource": "ocr-reviewed",
     "id": "design-02",
+    "hero": true,
     "year": "2023–2025",
     "summary": {
       "en": "Store design elements and LED packages for Jordan World of Flight stores and retail sites across China, adapted to each campaign.",
@@ -805,6 +824,7 @@
     "name": "Release Design",
     "metadataSource": "ocr-reviewed",
     "id": "design-03",
+    "hero": true,
     "year": "2025",
     "summary": {
       "en": "Concept work for O2O and digital engagement, plus release design, for Nike's HO25 Swoosh Puffer campaign.",
@@ -831,6 +851,7 @@
     "name": "Campaign Release",
     "metadataSource": "ocr-reviewed",
     "id": "design-05",
+    "hero": true,
     "year": "2025",
     "summary": {
       "en": "Brand design release for Estée Lauder across multiple platforms, starting Fall 2025.",
@@ -919,6 +940,7 @@
     "name": "Mini Music Talent Show",
     "metadataSource": "ocr-reviewed",
     "id": "consumer-02",
+    "hero": true,
     "year": "2022",
     "summary": {
       "en": "A Converse reality show bringing 12 up-and-coming artists to a music camp mentored by Khalil Fong, with label 明堂唱片 and Bilibili creators.",
@@ -945,6 +967,7 @@
     "name": "Summer Street Fit Fest",
     "metadataSource": "ocr-reviewed",
     "id": "consumer-04",
+    "hero": true,
     "year": "2023",
     "summary": {
       "en": "Nike trainers take NTC courses to the streets and challenge passers-by, turned into short-form video content.",
@@ -958,6 +981,7 @@
     "name": "Snowboard Day",
     "metadataSource": "ocr-reviewed",
     "id": "consumer-05",
+    "hero": true,
     "year": "2020",
     "summary": {
       "en": "Key visuals, story films and social posts for Snowboard Day, Salomon's offline event connecting top athletes with the snowboarding community.",
