@@ -1,5 +1,9 @@
 # B-Side Polish Implementation Plan
 
+> **Update, 2026-12-25:** the page this plan describes is now `b-side-toys.html`, still
+> running on `scripts/bside/`. `b-side.html` is a new page, "cut your own record"; see
+> "The B-side" in `README.md`. Read `b-side.html` below as `b-side-toys.html`.
+
 **Goal:** Make the particle experience visible, more expressive, and interactive after reveal.
 
 **Architecture:** Keep the existing Three.js GPU particle system and phase state machine. Correct viewport sizing, tune shader motion and colors, and simplify the DOM overlay without adding dependencies.
